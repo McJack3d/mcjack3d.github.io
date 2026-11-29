@@ -13,32 +13,35 @@
       'nav.contact': 'Contact',
       'nav.skip': 'Skip to content',
       'nav.menu': 'Menu',
+      'nav.main_label': 'Main navigation',
+      'nav.footer_label': 'Footer navigation',
+      'page.title': 'Alexandre Bredillot — Data products and applied AI',
       'nav.cmd': 'Open command menu',
 
       /* --- Hero (index) --- */
-      'hero.now': 'Now — Data Analytics Engineer at L\'Oréal Beauty Tech',
-      'hero.lead': 'I turn complex data into',
-      'hero.rotate': 'products people actually use|pipelines teams can trust|models that explain themselves|decisions backed by evidence',
-      'hero.rot_sr': 'I turn complex data into products people use, pipelines teams can trust, models that explain themselves and decisions backed by evidence.',
-      'hero.desc': 'Data & AI professional across Beauty Tech and Finance — from master data and data contracts at L\'Oréal to payment data flows at La Banque Postale and FinBERT-powered return forecasting in my MSc thesis.',
-      'hero.btn_projects': 'Explore my work',
-      'hero.scroll': 'Scroll',
+      'hero.now': 'Data Analytics Engineer · L’Oréal Beauty Tech',
+      'hero.lead': 'Data products & applied AI',
+      'hero.desc': 'I built Find Your Customer to bring customer records together for teams at L’Oréal. My own projects range from comparing supplement prices to studying how financial news affects forecasts.',
+      'hero.btn_projects': 'View my projects',
+      'hero.demo_title': 'Compare supplements by active ingredient',
+      'hero.demo_link': 'Try n3gh',
+      'hero.demo_img': 'Images/n3gh-preview-en.webp',
 
       /* --- About --- */
-      'about.title': 'Professional Summary',
-      'about.body': 'Data & AI Professional with a proven track record in building scalable data products across the Beauty Tech and Financial sectors. Experienced in engineering robust data pipelines, enforcing strict data quality standards, and driving statistical analysis. Skilled in Python, SQL, and BI tools, with a strong passion for transforming complex data into actionable business insights.',
+      'about.title': 'How I work',
+      'about.body': 'At La Banque Postale, I worked with the payments team to turn recurring checks into dashboards. At L’Oréal, I use the same starting point for a data product. What does someone need to find, check or decide in their day-to-day work?',
 
-      'about.headline': 'From raw data to products, pipelines and decisions.',
+      'about.headline': 'Working with customer and payment data',
       'about.based': 'Based in Paris, France — mobile and open to relocation',
       'about.now_label': 'Currently',
       'about.now_body': 'Data Analytics Engineer in the Global Commerce Data Domain — built <strong>“Find Your Customer”</strong>, a React app on GCP, and formalising data contracts for priority Commerce data flows.',
       'about.stat.customers': 'customers searchable in “Find Your Customer”, the web app I designed — 100+ daily active users',
-      'about.stat.mae': 'MAE improvement at the 5-day horizon, statistically significant in my MSc thesis',
+      'about.stat.mae': 'lower five-day forecast error across the six small-cap stocks in my MSc study',
       'about.stat.certs': 'certifications — IBM, Anthropic, Bloomberg & SAFe',
       'about.stat.langs': 'languages — French, English, Spanish, Russian, Romanian',
       'about.beyond_label': 'Beyond work',
       'about.travel_title': 'Travel blog',
-      'about.travel_body': 'Stories, photos and maps — 1 destination on 1 continent so far, updated monthly.',
+      'about.travel_body': 'Photos, route maps and notes from my travels, starting with Vietnam.',
 
       /* --- Education --- */
       'edu.title': 'Education',
@@ -111,6 +114,11 @@
       'skills.analytics': 'Analytics & BI Platforms',
       'skills.methods': 'Methods & Soft Skills',
       'skills.languages': 'Languages',
+      'skills.lang.name_fr': 'French',
+      'skills.lang.name_en': 'English',
+      'skills.lang.name_es': 'Spanish',
+      'skills.lang.name_ru': 'Russian',
+      'skills.lang.name_ro': 'Romanian',
       'skills.lang.fr': 'Native',
       'skills.lang.en_level': 'Advanced (C1)',
       'skills.lang.es': 'Intermediate (B2)',
@@ -127,37 +135,37 @@
 
       /* --- Projects --- */
       'projects.title': 'Selected projects',
-      'projects.featured': 'Featured · MSc Thesis · EDHEC 2026',
+      'projects.featured': 'MSc thesis · EDHEC, 2026',
       'projects.pipeline': 'Five-phase reproducible pipeline',
       'projects.p1': 'Feasibility audit',
       'projects.p2': 'Data engineering',
       'projects.p3': 'FinBERT sentiment scoring',
       'projects.p4': 'LSTM · chronological hold-out',
       'projects.p5': 'SHAP explainability',
-      'projects.stat.mae': 'MAE gain at 5 days',
+      'projects.stat.mae': 'lower five-day forecast error',
       'projects.stat.articles': 'news articles',
-      'projects.stat.days': 'ticker-days',
-      'projects.stat.tickers': 'tickers · SMR, LEU, NNE',
-      'projects.more_title': 'More in the pipeline',
-      'projects.thesis.desc': 'Does FinBERT-derived news sentiment improve short-term return prediction for small-cap nuclear equities? This MSc thesis builds a fully reproducible five-phase pipeline — feasibility audit, data engineering (3,992 ticker-days, 25,885 news articles covering SMR, LEU, NNE), FinBERT sentiment scoring, LSTM training with chronological hold-out, and SHAP explainability. Key finding: sentiment augmentation yields a statistically significant average MAE improvement of <strong>+5.18%</strong> at the 5-day horizon; no aggregate benefit at the 1-day horizon. Hypothesis testing via Diebold-Mariano tests.',
-      'projects.thesis.btn_dl': 'Download Thesis (PDF)',
-      'projects.thesis.btn_code': 'Source Code',
-      'projects.tradbot.title': 'TRAD_BOT — Algorithmic Trading Suite (Binance + IBKR)',
-      'projects.tradbot.desc': 'A Python trading suite covering Binance funding-rate arbitrage, a BTC trend bot with a Streamlit dashboard, and IBKR equity sentiment trading. The latest addition is a small-cap crypto sentiment research bot: it screens Binance spot pairs using CryptoPanic/RSS news and a two-stage FinBERT → LLM pipeline, with spread and conviction filters, position limits, stop-losses and a daily-loss stop. The new bot is long/flat, spot-only and defaults to paper trading; its trading edge remains unproven.',
-      'projects.tradbot.btn_view': 'View on GitHub',
-      'projects.folio.title': 'Folio — Nuclear Portfolio Dashboard',
-      'projects.folio.desc': 'A personal Streamlit dashboard for a nuclear-heavy equity portfolio, built to check from a phone or laptop. It values positions in EUR (splitting stock moves from currency moves), scores the broad market, the nuclear sector and the portfolio on a −100 to +100 bearish-to-bullish scale (trend, momentum, RSI, CNN Fear & Greed, VIX), and sets bull, base and bear 12-month scenarios with volatility cones and vol-implied odds. News tone (VADER), StockTwits and Reddit hype round it out; the app keeps working when a data source is down, and the calculation code is unit-tested.',
+      'projects.stat.days': 'daily stock observations',
+      'projects.stat.tickers': 'stocks in the full dataset',
+      'projects.thesis.title': 'Can the news help forecast nuclear stock returns?',
+      'projects.thesis.desc': 'I tested whether news sentiment improves forecasts for six small-cap nuclear stocks. Adding FinBERT scores lowered the mean absolute error by <strong>5.18% on average at five days</strong>. The reduction was statistically significant for four of the six stocks. At one day, the model showed no overall improvement.',
+      'projects.thesis.btn_dl': 'Read the thesis (PDF)',
+      'projects.thesis.btn_code': 'Explore the analysis',
+      'projects.tradbot.title': 'TRAD_BOT · Trading strategy research',
+      'projects.tradbot.desc': 'I built a Python testbed for trading signals on Binance and Interactive Brokers. One experiment scores crypto news with FinBERT and a language model, then tests signals in a paper-trading account with position and loss limits.',
+      'projects.tradbot.btn_view': 'Explore the experiments',
+      'projects.folio.title': 'Folio · Portfolio dashboard',
+      'projects.folio.desc': 'Folio shows how much of a position’s return comes from the stock and how much comes from exchange rates. I use it to track holdings in euros and compare three scenarios for the next year.',
       'projects.folio.btn_app': 'Open the app',
       'projects.folio.btn_code': 'Source Code',
-      'projects.n3gh.title': 'n3gh — Open, Science-Based Health Data',
-      'projects.n3gh.desc': 'An open-source project making health data available to people looking for evidence-based advice and recommendations, instead of ad-driven content. Ships as a small, fast static site (GitHub Pages) with a comparison tool as its first building block, plus a bot module handling data automation behind the scenes. Actively evolving — more science-based tools are on the way.',
-      'projects.n3gh.btn_view': 'Visit website',
+      'projects.n3gh.title': 'n3gh · Supplement comparison',
+      'projects.n3gh.desc': 'Supplement labels use different doses and pack sizes. I built a bilingual comparison tool that shows the price per unit of active ingredient alongside the scoring method. Shoppers can check the catalogue offline in store.',
+      'projects.n3gh.url': 'https://n3gh.com/compare/en/',
+      'projects.n3gh.btn_view': 'Try the comparator',
       'projects.n3gh.btn_code': 'Source Code',
-      'projects.dailynews.title': 'dailynews — A Personal Newspaper for Kindle',
-      'projects.dailynews.desc': 'A personal daily newspaper built from my interests and delivered to my Kindle every morning, running free on a GitHub Actions schedule — no server, no app. Each run collects recent articles from a news search per interest plus RSS feeds, drops anything already sent, deduplicates the same story across outlets, ranks the best pieces per section, extracts the full text (respecting robots.txt; paywalled pieces fall back to summary + link), builds a clean EPUB with a clickable front page and emails it via Send to Kindle. Tested with pytest and linted with ruff in CI.',
-      'projects.dailynews.btn_view': 'View on GitHub',
-      'projects.future.desc': 'New work in data science, quantitative finance and AI is on the way — follow along on GitHub.',
-      'projects.github': 'View Projects on GitHub',
+      'projects.dailynews.title': 'Dailynews · A morning edition for Kindle',
+      'projects.dailynews.desc': 'I wanted to read the morning news on my Kindle. A scheduled Python workflow gathers articles on my interests, merges duplicate stories and sends one EPUB with a clickable front page.',
+      'projects.dailynews.btn_view': 'See how it works',
+      'projects.github': 'Browse all repositories',
 
       /* --- Contact --- */
       'contact.linkedin': 'LinkedIn',
@@ -238,32 +246,35 @@
       'nav.contact': 'Contact',
       'nav.skip': 'Aller au contenu',
       'nav.menu': 'Menu',
+      'nav.main_label': 'Navigation principale',
+      'nav.footer_label': 'Navigation de pied de page',
+      'page.title': 'Alexandre Bredillot — Produits data et IA appliquée',
       'nav.cmd': 'Ouvrir le menu de commandes',
 
       /* --- Hero (index) --- */
-      'hero.now': 'Actuellement — Data Analytics Engineer chez L’Oréal Beauty Tech',
-      'hero.lead': 'Je transforme des données complexes en',
-      'hero.rotate': 'produits réellement utilisés|pipelines dignes de confiance|modèles qui s’expliquent|décisions fondées sur les preuves',
-      'hero.rot_sr': 'Je transforme des données complexes en produits utiles, en pipelines fiables, en modèles explicables et en décisions fondées sur les preuves.',
-      'hero.desc': 'Professionnel Data & IA entre Beauty Tech et Finance — des master data et data contracts chez L’Oréal aux flux de paiement de La Banque Postale, jusqu’à la prévision de rendements pilotée par FinBERT dans ma thèse de MSc.',
-      'hero.btn_projects': 'Découvrir mes projets',
-      'hero.scroll': 'Défiler',
+      'hero.now': 'Data Analytics Engineer · L’Oréal Beauty Tech',
+      'hero.lead': 'Produits data et IA appliquée',
+      'hero.desc': 'Chez L’Oréal, j’ai conçu Find Your Customer pour réunir les données clients. Mes projets personnels vont d’un comparateur de compléments alimentaires à l’analyse de l’actualité financière.',
+      'hero.btn_projects': 'Voir mes projets',
+      'hero.demo_title': 'Comparer les compléments par principe actif',
+      'hero.demo_link': 'Essayer n3gh',
+      'hero.demo_img': 'Images/n3gh-preview-fr.webp',
 
       /* --- About --- */
-      'about.title': 'Résumé professionnel',
-      'about.body': 'Data & AI Professional démontrant une solide expérience dans la création de produits data scalables dans les secteurs de la Beauty Tech et de la Finance. Expérimenté dans la conception de pipelines de données robustes, le maintien de standards stricts de qualité des données et l\'analyse statistique. Maîtrisant Python, SQL et les outils de BI, avec une forte volonté de transformer des données complexes en insights actionnables.',
+      'about.title': 'Mon approche',
+      'about.body': 'À La Banque Postale, j’ai travaillé avec l’équipe paiements pour automatiser des contrôles récurrents dans des tableaux de bord. Chez L’Oréal, je pars de la même question pour concevoir un produit data. Qu’est-ce qu’une personne a besoin de retrouver, de vérifier ou de décider au quotidien ?',
 
-      'about.headline': 'De la donnée brute aux produits, pipelines et décisions.',
+      'about.headline': 'Des données de paiement aux données clients',
       'about.based': 'Basé à Paris, France — mobile et ouvert à la relocalisation',
       'about.now_label': 'Actuellement',
       'about.now_body': 'Data Analytics Engineer au sein du Global Commerce Data Domain — j’ai développé <strong>« Find Your Customer »</strong>, une application React sur GCP, et formalise les data contracts des flux de données Commerce prioritaires.',
       'about.stat.customers': 'clients consultables dans « Find Your Customer », l’application web que j’ai conçue — plus de 100 utilisateurs actifs par jour',
-      'about.stat.mae': 'd’amélioration de la MAE à l’horizon 5 jours, statistiquement significative dans ma thèse de MSc',
+      'about.stat.mae': 'de baisse moyenne de l’erreur de prévision à cinq jours sur les six petites capitalisations de mon mémoire',
       'about.stat.certs': 'certifications — IBM, Anthropic, Bloomberg & SAFe',
       'about.stat.langs': 'langues — français, anglais, espagnol, russe, roumain',
       'about.beyond_label': 'En dehors du travail',
       'about.travel_title': 'Blog voyage',
-      'about.travel_body': 'Récits, photos et cartes — 1 destination sur 1 continent pour l’instant, mis à jour chaque mois.',
+      'about.travel_body': 'Photos, itinéraires et carnets de voyage, en commençant par le Vietnam.',
 
       /* --- Education --- */
       'edu.title': 'Formation',
@@ -336,6 +347,11 @@
       'skills.analytics': 'Plateformes Analytics & BI',
       'skills.methods': 'Méthodes & Savoir-être',
       'skills.languages': 'Langues',
+      'skills.lang.name_fr': 'Français',
+      'skills.lang.name_en': 'Anglais',
+      'skills.lang.name_es': 'Espagnol',
+      'skills.lang.name_ru': 'Russe',
+      'skills.lang.name_ro': 'Roumain',
       'skills.lang.fr': 'Natif',
       'skills.lang.en_level': 'Avancé (C1)',
       'skills.lang.es': 'Intermédiaire (B2)',
@@ -352,37 +368,37 @@
 
       /* --- Projects --- */
       'projects.title': 'Projets sélectionnés',
-      'projects.featured': 'À la une · Thèse MSc · EDHEC 2026',
+      'projects.featured': 'Mémoire de MSc · EDHEC, 2026',
       'projects.pipeline': 'Pipeline reproductible en cinq phases',
       'projects.p1': 'Audit de faisabilité',
       'projects.p2': 'Ingénierie des données',
       'projects.p3': 'Scoring de sentiment FinBERT',
       'projects.p4': 'LSTM · validation chronologique',
       'projects.p5': 'Explicabilité SHAP',
-      'projects.stat.mae': 'gain de MAE à 5 jours',
+      'projects.stat.mae': 'de baisse de l’erreur à cinq jours',
       'projects.stat.articles': 'articles d’actualité',
-      'projects.stat.days': 'ticker-jours',
-      'projects.stat.tickers': 'tickers · SMR, LEU, NNE',
-      'projects.more_title': 'D’autres projets en préparation',
-      'projects.thesis.desc': 'Le sentiment issu des actualités via FinBERT améliore-t-il la prédiction des rendements à court terme pour les petites capitalisations nucléaires ? Cette thèse MSc construit un pipeline reproductible en cinq phases — audit de faisabilité, ingénierie des données (3 992 ticker-jours, 25 885 articles couvrant SMR, LEU, NNE), scoring de sentiment FinBERT, entraînement LSTM avec validation chronologique, et explicabilité SHAP. Résultat clé : l\'augmentation par sentiment améliore de manière statistiquement significative la MAE moyenne de <strong>+5,18 %</strong> à l\'horizon 5 jours ; aucun bénéfice agrégé à l\'horizon 1 jour. Tests d\'hypothèses via les tests de Diebold-Mariano.',
-      'projects.thesis.btn_dl': 'Télécharger la thèse (PDF)',
-      'projects.thesis.btn_code': 'Code source',
-      'projects.tradbot.title': 'TRAD_BOT — Suite de trading algorithmique (Binance + IBKR)',
-      'projects.tradbot.desc': 'Une suite de trading Python combinant arbitrage de funding sur Binance, bot de tendance BTC avec tableau de bord Streamlit et trading d’actions IBKR fondé sur le sentiment. Le dernier ajout est un bot de recherche sur le sentiment des cryptos à petite capitalisation : il analyse les paires spot Binance à partir des actualités CryptoPanic/RSS via un pipeline FinBERT → LLM, avec filtres de spread et de conviction, limites de positions, stop-loss et limite de perte quotidienne. Ce nouveau bot achète ou reste hors marché, uniquement au comptant, et démarre par défaut en simulation ; son avantage de trading reste à démontrer.',
-      'projects.tradbot.btn_view': 'Voir sur GitHub',
-      'projects.folio.title': 'Folio — Tableau de bord d’un portefeuille nucléaire',
-      'projects.folio.desc': 'Un tableau de bord Streamlit personnel pour un portefeuille d’actions très exposé au nucléaire, pensé pour être consulté sur téléphone ou ordinateur. Il valorise les positions en EUR (en séparant l’effet du titre de l’effet de change), note le marché global, le secteur nucléaire et le portefeuille sur une échelle de −100 à +100, de baissier à haussier (tendance, momentum, RSI, CNN Fear & Greed, VIX), et construit des scénarios haussier, central et baissier à 12 mois avec cônes de volatilité et probabilités implicites. Le ton des actualités (VADER), StockTwits et l’engouement sur Reddit complètent l’ensemble ; l’application reste fonctionnelle si une source de données tombe, et le code de calcul est couvert par des tests unitaires.',
+      'projects.stat.days': 'observations (un titre sur une journée)',
+      'projects.stat.tickers': 'titres dans le jeu de données',
+      'projects.thesis.title': 'Les actualités aident-elles à prévoir les rendements boursiers du nucléaire ?',
+      'projects.thesis.desc': 'J’ai testé si le ton des actualités améliore les prévisions pour six petites capitalisations du nucléaire. À cinq jours, l’ajout des scores de FinBERT réduit de <strong>5,18 %</strong> l’erreur absolue moyenne sur ce groupe. La baisse est statistiquement significative pour quatre des six titres. À un jour, le modèle ne montre aucun gain global.',
+      'projects.thesis.btn_dl': 'Lire le mémoire (PDF)',
+      'projects.thesis.btn_code': 'Explorer l’analyse',
+      'projects.tradbot.title': 'TRAD_BOT · Évaluation de stratégies de trading',
+      'projects.tradbot.desc': 'J’ai développé en Python un outil pour tester des signaux de trading sur Binance et Interactive Brokers. Une expérience analyse les actualités crypto avec FinBERT et un modèle de langage, puis simule les prises de position avec des plafonds d’exposition et de perte.',
+      'projects.tradbot.btn_view': 'Explorer les expériences',
+      'projects.folio.title': 'Folio · Suivi de portefeuille',
+      'projects.folio.desc': 'Folio distingue la variation du cours d’une action de l’effet du taux de change. Je m’en sers pour suivre mes positions en euros et comparer trois scénarios sur douze mois.',
       'projects.folio.btn_app': 'Ouvrir l’app',
       'projects.folio.btn_code': 'Code source',
-      'projects.n3gh.title': 'n3gh — Données de santé ouvertes et scientifiques',
-      'projects.n3gh.desc': 'Un projet open-source qui rend les données de santé accessibles aux personnes en quête de conseils et de recommandations fondés sur des preuves, plutôt que sur du contenu publicitaire. Livré sous forme d\'un site statique léger et rapide (GitHub Pages) avec un outil de comparaison comme première brique, et un module bot qui automatise la collecte de données en coulisses. En développement actif — d\'autres outils scientifiques arrivent bientôt.',
-      'projects.n3gh.btn_view': 'Voir le site',
+      'projects.n3gh.title': 'n3gh · Comparateur de compléments alimentaires',
+      'projects.n3gh.desc': 'Les dosages et les formats varient d’une marque à l’autre. J’ai créé un comparateur bilingue qui affiche le prix par quantité de principe actif et détaille la méthode de notation. En magasin, le catalogue se consulte aussi hors ligne.',
+      'projects.n3gh.url': 'https://n3gh.com/compare/fr/',
+      'projects.n3gh.btn_view': 'Essayer le comparateur',
       'projects.n3gh.btn_code': 'Code source',
-      'projects.dailynews.title': 'dailynews — Un journal personnel pour Kindle',
-      'projects.dailynews.desc': 'Un journal quotidien personnel construit à partir de mes centres d’intérêt et livré chaque matin sur ma Kindle, exécuté gratuitement par un planning GitHub Actions — sans serveur ni application. Chaque exécution collecte les articles récents via une recherche d’actualités par thème et des flux RSS, écarte ceux déjà envoyés, dédoublonne une même information reprise par plusieurs médias, sélectionne les meilleurs articles par rubrique, extrait le texte intégral (en respectant robots.txt ; les articles payants se limitent au résumé + lien), génère un EPUB soigné avec une une cliquable et l’envoie via Send to Kindle. Testé avec pytest et vérifié par ruff en CI.',
-      'projects.dailynews.btn_view': 'Voir sur GitHub',
-      'projects.future.desc': 'De nouveaux projets en data science, finance quantitative et IA arrivent — suivez-les sur GitHub.',
-      'projects.github': 'Voir les projets sur GitHub',
+      'projects.dailynews.title': 'Dailynews · Un journal du matin pour Kindle',
+      'projects.dailynews.desc': 'Je voulais lire les nouvelles du matin sur ma liseuse. Chaque jour, un programme Python sélectionne des articles sur les sujets que je suis, regroupe les doublons et envoie à ma Kindle un EPUB avec un sommaire cliquable.',
+      'projects.dailynews.btn_view': 'Voir le fonctionnement',
+      'projects.github': 'Voir tous mes dépôts GitHub',
 
       /* --- Contact --- */
       'contact.linkedin': 'LinkedIn',
@@ -471,6 +487,13 @@
       var val = tKey(el.getAttribute('data-i18n-aria'), lang);
       if (val !== undefined) el.setAttribute('aria-label', val);
     });
+    ['href', 'src'].forEach(function (attr) {
+      var key = 'data-i18n-' + attr;
+      document.querySelectorAll('[' + key + ']').forEach(function (el) {
+        var value = tKey(el.getAttribute(key), lang);
+        if (el.getAttribute(attr) !== value) el.setAttribute(attr, value);
+      });
+    });
     document.querySelectorAll('.lang-opt').forEach(function (btn) {
       var active = btn.getAttribute('data-lang') === lang;
       btn.classList.toggle('active', active);
@@ -488,7 +511,11 @@
   }
 
   function getSavedLang() {
-    try { return localStorage.getItem(LANG_KEY) || 'en'; } catch (e) { return 'en'; }
+    try {
+      var saved = localStorage.getItem(LANG_KEY);
+      if (saved) return saved;
+    } catch (e) {}
+    return /^fr(?:-|$)/i.test(navigator.language) ? 'fr' : 'en';
   }
 
   window.T = T;

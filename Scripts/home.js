@@ -13,6 +13,7 @@
     var v = window.tKey ? window.tKey(key) : undefined;
     return v === undefined || v === key ? (fallback || key) : v;
   }
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function lang() { return root.lang === 'fr' ? 'fr' : 'en'; }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
@@ -86,7 +87,7 @@
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['home', 'about', 'experience', 'projects', 'education', 'skills', 'contact'].forEach(function (id) {
+    ['home', 'projects', 'about', 'experience', 'education', 'skills', 'contact'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) spy.observe(el);
     });
@@ -159,55 +160,6 @@
     counters.forEach(function (el) { el._state = 'idle'; renderCounter(el); countIO.observe(el); });
   } else {
     counters.forEach(function (el) { el._state = 'done'; renderCounter(el); });
-  }
-
-  /* ------------------------------------------------------------------
-     Hero rotator — "decoding" text scramble
-     ------------------------------------------------------------------ */
-  var rotator = qs('#hero-rotator');
-  var phrases = [], phraseIdx = 0, scrambleRaf = 0, heroVisible = true;
-  var GLYPHS = '01<>/\\{}[]#%&*+=_ABCDEFXYZ';
-  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-  function loadPhrases() {
-    phrases = t('hero.rotate', '').split('|').filter(Boolean);
-    phraseIdx = 0;
-    if (rotator && phrases.length) { cancelAnimationFrame(scrambleRaf); rotator.textContent = phrases[0]; }
-  }
-  function scrambleTo(text) {
-    cancelAnimationFrame(scrambleRaf);
-    var from = rotator.textContent, len = Math.max(from.length, text.length), queue = [];
-    for (var i = 0; i < len; i++) {
-      var s = Math.floor(Math.random() * 16) + Math.floor(i * 0.6);
-      queue.push({ from: from[i] || '', to: text[i] || '', start: s, end: s + 6 + Math.floor(Math.random() * 14), ch: '' });
-    }
-    var frame = 0;
-    (function tick() {
-      var out = '', done = 0;
-      for (var j = 0; j < queue.length; j++) {
-        var q = queue[j];
-        if (frame >= q.end) { done++; out += esc(q.to); }
-        else if (frame >= q.start) {
-          if (!q.ch || Math.random() < 0.3) q.ch = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-          out += '<span class="glyph">' + esc(q.ch) + '</span>';
-        } else out += esc(q.from);
-      }
-      rotator.innerHTML = out;
-      if (done < queue.length) { frame++; scrambleRaf = requestAnimationFrame(tick); }
-    })();
-  }
-  if (rotator) {
-    loadPhrases();
-    {
-      var heroEl = qs('#home');
-      if (heroEl && 'IntersectionObserver' in window) {
-        new IntersectionObserver(function (en) { heroVisible = en[0].isIntersecting; }).observe(heroEl);
-      }
-      setInterval(function () {
-        if (!heroVisible || document.hidden || phrases.length < 2) return;
-        phraseIdx = (phraseIdx + 1) % phrases.length;
-        scrambleTo(phrases[phraseIdx]);
-      }, 3600);
-    }
   }
 
   /* ------------------------------------------------------------------
@@ -389,9 +341,9 @@
     if (history.replaceState) history.replaceState(null, '', hash);
   }
   var COMMANDS = [
+    { g: 'nav', icon: 'i-arrow', key: 'nav.projects', kw: 'projects projets thesis trading bot n3gh folio dailynews kindle', run: function () { goTo('#projects'); } },
     { g: 'nav', icon: 'i-arrow', key: 'nav.about', kw: 'about summary profile a propos', run: function () { goTo('#about'); } },
     { g: 'nav', icon: 'i-arrow', key: 'nav.experience', kw: 'experience work jobs loreal banque postale sienna', run: function () { goTo('#experience'); } },
-    { g: 'nav', icon: 'i-arrow', key: 'nav.projects', kw: 'projects projets thesis trading bot n3gh folio dailynews kindle', run: function () { goTo('#projects'); } },
     { g: 'nav', icon: 'i-arrow', key: 'nav.education', kw: 'education formation edhec essca msc', run: function () { goTo('#education'); } },
     { g: 'nav', icon: 'i-arrow', key: 'nav.skills', kw: 'skills competences stack python sql certifications languages', run: function () { goTo('#skills'); } },
     { g: 'nav', icon: 'i-arrow', key: 'nav.contact', kw: 'contact email hire', run: function () { goTo('#contact'); } },
@@ -547,7 +499,6 @@
      Language changes: refresh everything rendered from JS
      ------------------------------------------------------------------ */
   document.addEventListener('langchange', function () {
-    loadPhrases();
     counters.forEach(function (el) { if (el._state !== 'run') renderCounter(el); });
     collapsibles.forEach(labelCollapsible);
     localizePalette();

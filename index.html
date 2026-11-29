@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Alexandre BREDILLOT — Data and AI specialist</title>
-    <meta name="description" content="Alexandre BREDILLOT — Data & AI professional building scalable data products across Beauty Tech (L'Oréal) and Finance. Python, SQL, GCP, NLP and data governance.">
+    <title data-i18n="page.title">Alexandre Bredillot — Data products and applied AI</title>
+    <meta name="description" content="Alexandre Bredillot’s portfolio. Explore Find Your Customer at L’Oréal, the n3gh supplement comparison tool and research on financial news and stock forecasts.">
     <meta name="keywords" content="Alexandre Bredillot, Data and AI specialist, Data Science, Data Governance, L'Oréal, EDHEC, FinBERT">
     <meta name="author" content="Alexandre BREDILLOT">
     <meta name="theme-color" content="#05060c" media="(prefers-color-scheme: dark)">
@@ -19,8 +19,8 @@
     <!-- Open Graph / Facebook / LinkedIn -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mcjack3d.github.io/">
-    <meta property="og:title" content="Alexandre BREDILLOT — Data and AI specialist">
-    <meta property="og:description" content="Data & AI professional building scalable data products across Beauty Tech and Finance.">
+    <meta property="og:title" content="Alexandre Bredillot — Data products and applied AI">
+    <meta property="og:description" content="Explore my customer data work at L’Oréal, the n3gh comparison tool and my research on financial news.">
     <meta property="og:image" content="https://mcjack3d.github.io/Images/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -28,8 +28,8 @@
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Alexandre BREDILLOT — Data and AI specialist">
-    <meta name="twitter:description" content="Data & AI professional building scalable data products across Beauty Tech and Finance.">
+    <meta name="twitter:title" content="Alexandre Bredillot — Data products and applied AI">
+    <meta name="twitter:description" content="Explore my customer data work at L’Oréal, the n3gh comparison tool and my research on financial news.">
     <meta name="twitter:image" content="https://mcjack3d.github.io/Images/og-image.png">
 
     <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
@@ -114,10 +114,10 @@
         <a class="brand" href="#home" aria-label="Alexandre BREDILLOT">
           <span class="brand-name">Alexandre <b>BREDILLOT</b></span>
         </a>
-        <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <nav class="nav-links" id="nav-links" aria-label="Main navigation" data-i18n-aria="nav.main_label">
+          <a href="#projects" data-i18n="nav.projects">Projects</a>
           <a href="#about" data-i18n="nav.about">About</a>
           <a href="#experience" data-i18n="nav.experience">Experience</a>
-          <a href="#projects" data-i18n="nav.projects">Projects</a>
           <a href="#education" data-i18n="nav.education">Education</a>
           <a href="#skills" data-i18n="nav.skills">Skills</a>
           <a href="travel.html" data-i18n="nav.travel">Travel</a>
@@ -143,63 +143,243 @@
     <section id="home" class="hero">
       <canvas class="hero-field" id="hero-field" aria-hidden="true"></canvas>
       <div class="hero-inner container">
-        <a class="hero-status" href="#experience">
-          <span class="pulse" aria-hidden="true"></span>
-          <span data-i18n="hero.now">Now — Data Analytics Engineer at L'Oréal Beauty Tech</span>
-          <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
-        </a>
-
-        <h1 class="hero-name">
-          <span class="sr-only">Alexandre BREDILLOT</span>
-          <span class="line" aria-hidden="true"><span>Alexandre</span></span>
-          <span class="line" aria-hidden="true"><span class="grad">BREDILLOT</span></span>
-        </h1>
-
-        <p class="hero-lead">
-          <span data-i18n="hero.lead">I turn complex data into</span>
-          <span class="rotator" id="hero-rotator" aria-hidden="true">products people actually use</span>
-          <span class="sr-only" data-i18n="hero.rot_sr">I turn complex data into products people use, pipelines teams can trust, models that explain themselves and decisions backed by evidence.</span>
-        </p>
-
-        <p class="hero-desc" data-i18n="hero.desc">Data &amp; AI professional across Beauty Tech and Finance — from master data and data contracts at L'Oréal to payment data flows at La Banque Postale and FinBERT-powered return forecasting in my MSc thesis.</p>
-
-        <div class="hero-cta">
-          <a class="btn btn-primary magnetic" href="#projects">
-            <span data-i18n="hero.btn_projects">Explore my work</span>
-            <svg class="ico ico-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+        <div class="hero-copy">
+          <a class="hero-status" href="#experience">
+            <span class="pulse" aria-hidden="true"></span>
+            <span data-i18n="hero.now">Data Analytics Engineer · L’Oréal Beauty Tech</span>
+            <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
-          <a class="btn btn-ghost magnetic" href="Images/CV_Alexandre_Bredillot.pdf" target="_blank" rel="noopener">
-            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
-            <span data-i18n="contact.cv">Download CV</span>
-          </a>
-          <ul class="hero-social">
-            <li><a href="https://www.linkedin.com/in/alexandre-bredillot" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
-            <li><a href="https://github.com/McJack3d" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg></a></li>
-            <li><a href="mailto:alexandrebredillot@gmail.com" aria-label="Email"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
-          </ul>
+
+          <h1 class="hero-name">
+            <span class="sr-only">Alexandre BREDILLOT</span>
+            <span class="line" aria-hidden="true"><span>Alexandre</span></span>
+            <span class="line" aria-hidden="true"><span class="grad">BREDILLOT</span></span>
+          </h1>
+
+          <p class="hero-lead" data-i18n="hero.lead">Data products &amp; applied AI</p>
+
+          <p class="hero-desc" data-i18n="hero.desc">I built Find Your Customer to bring customer records together for teams at L’Oréal. My own projects range from comparing supplement prices to studying how financial news affects forecasts.</p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary magnetic" href="#projects">
+              <span data-i18n="hero.btn_projects">View my projects</span>
+              <svg class="ico ico-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn-ghost magnetic" href="Images/CV_Alexandre_Bredillot.pdf" target="_blank" rel="noopener">
+              <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
+              <span data-i18n="contact.cv">Download CV</span>
+            </a>
+            <ul class="hero-social">
+              <li><a href="https://www.linkedin.com/in/alexandre-bredillot" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+              <li><a href="https://github.com/McJack3d" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+              <li><a href="mailto:alexandrebredillot@gmail.com" aria-label="Email"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
+            </ul>
+          </div>
         </div>
-      </div>
 
-      <a href="#about" class="hero-scroll">
-        <span data-i18n="hero.scroll">Scroll</span>
-        <i aria-hidden="true"></i>
-      </a>
+        <a class="demo-cover" href="https://n3gh.com/compare/en/" data-i18n-href="projects.n3gh.url" target="_blank" rel="noopener">
+          <div class="demo-stage" aria-hidden="true">
+            <div class="demo-window">
+              <div class="demo-windowbar"><span>n3gh.com</span></div>
+              <img src="Images/n3gh-preview-en.webp" data-i18n-src="hero.demo_img" alt="" width="1040" height="740">
+            </div>
+          </div>
+          <div class="demo-caption">
+            <div>
+              <span class="demo-name">n3gh<span>.</span></span>
+              <p data-i18n="hero.demo_title">Compare supplements by active ingredient</p>
+            </div>
+            <span class="demo-link"><span data-i18n="hero.demo_link">Try n3gh</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
+          </div>
+        </a>
+      </div>
     </section>
 
     <main id="main">
 
-      <!-- 01 ABOUT -->
+      <!-- PROJECTS -->
+      <section id="projects" class="section">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <h2 class="section-title" data-i18n="projects.title">Selected projects</h2>
+          </header>
+
+          <div data-reveal>
+            <article class="project-feature spot">
+              <div class="pf-body">
+                <p class="pf-kicker"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="projects.featured">MSc thesis · EDHEC, 2026</span></p>
+                <h3 class="pf-title" data-i18n="projects.thesis.title">Can the news help forecast nuclear stock returns?</h3>
+                <p class="pf-desc" data-i18n-html="projects.thesis.desc">I tested whether news sentiment improves forecasts for six small-cap nuclear stocks. Adding FinBERT scores lowered the mean absolute error by <strong>5.18% on average at five days</strong>. The reduction was statistically significant for four of the six stocks. At one day, the model showed no overall improvement.</p>
+                <ul class="tag-row">
+                  <li>Python</li><li>FinBERT / NLP</li><li>LSTM</li><li>SHAP</li><li>Diebold-Mariano</li>
+                </ul>
+                <div class="btn-row">
+                  <a href="Images/Bredillot_Thesis_EDHEC_v3.pdf" class="btn btn-primary btn-sm" target="_blank" rel="noopener">
+                    <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>
+                    <span data-i18n="projects.thesis.btn_dl">Read the thesis (PDF)</span>
+                  </a>
+                  <a href="https://github.com/McJack3d/THE_nuclearsentimentforecast/tree/main/THES_SA" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">
+                    <svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>
+                    <span data-i18n="projects.thesis.btn_code">Explore the analysis</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="pf-visual">
+                <dl class="pf-stats">
+                  <div><dt data-i18n="projects.stat.mae">lower five-day forecast error</dt><dd class="stat-num" data-count="5.18" data-decimals="2" data-suffix="%">5.18%</dd></div>
+                  <div><dt data-i18n="projects.stat.articles">news articles</dt><dd class="stat-num" data-count="25885">25,885</dd></div>
+                  <div><dt data-i18n="projects.stat.days">daily stock observations</dt><dd class="stat-num" data-count="3992">3,992</dd></div>
+                  <div><dt data-i18n="projects.stat.tickers">stocks in the full dataset</dt><dd class="stat-num" data-count="9">9</dd></div>
+                </dl>
+                <div class="pipeline">
+                  <p class="pipeline-title" data-i18n="projects.pipeline">Five-phase reproducible pipeline</p>
+                  <ol class="pipeline-steps">
+                    <li><span class="step-n">01</span><span data-i18n="projects.p1">Feasibility audit</span></li>
+                    <li><span class="step-n">02</span><span data-i18n="projects.p2">Data engineering</span></li>
+                    <li><span class="step-n">03</span><span data-i18n="projects.p3">FinBERT sentiment scoring</span></li>
+                    <li><span class="step-n">04</span><span data-i18n="projects.p4">LSTM · chronological hold-out</span></li>
+                    <li><span class="step-n">05</span><span data-i18n="projects.p5">SHAP explainability</span></li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="project-grid">
+            <div data-reveal>
+              <article class="project-card spot tilt">
+                <div class="pc-art pc-art-health" aria-hidden="true">
+                  <div class="bars">
+                    <span style="--w:.92"></span><span style="--w:.64"></span><span style="--w:.78"></span><span style="--w:.41"></span><span style="--w:.7"></span>
+                  </div>
+                </div>
+                <div class="pc-body">
+                  <h3 class="pc-title" data-i18n="projects.n3gh.title">n3gh · Supplement comparison</h3>
+                  <p class="pc-desc" data-i18n="projects.n3gh.desc">Supplement labels use different doses and pack sizes. I built a bilingual comparison tool that shows the price per unit of active ingredient alongside the scoring method. Shoppers can check the catalogue offline in store.</p>
+                  <ul class="tag-row">
+                    <li>Python</li><li>JavaScript</li><li>GitHub Pages</li>
+                  </ul>
+                  <div class="btn-row">
+                    <a href="https://n3gh.com/compare/en/" data-i18n-href="projects.n3gh.url" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">
+                      <svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+                      <span data-i18n="projects.n3gh.btn_view">Try the comparator</span>
+                    </a>
+                    <a href="https://github.com/McJack3d/PJT_kleerer.io" class="btn btn-link btn-sm" target="_blank" rel="noopener">
+                      <svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>
+                      <span data-i18n="projects.n3gh.btn_code">Source Code</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div data-reveal>
+              <article class="project-card spot tilt">
+                <div class="pc-art pc-art-news" aria-hidden="true">
+                  <svg class="paper" viewBox="0 0 400 160">
+                    <rect class="pp-sheet" x="128" y="18" width="144" height="124" rx="6"/>
+                    <rect class="pp-mast" x="144" y="32" width="112" height="10" rx="2"/>
+                    <path class="pp-rule" d="M144 50h112"/>
+                    <rect class="pp-img" x="144" y="58" width="52" height="36" rx="2"/>
+                    <g class="pp-lines">
+                      <path d="M204 60h52M204 68h52M204 76h40M204 84h52M204 92h30"/>
+                      <path d="M144 104h112M144 112h112M144 120h84M144 128h104"/>
+                    </g>
+                  </svg>
+                </div>
+                <div class="pc-body">
+                  <h3 class="pc-title" data-i18n="projects.dailynews.title">Dailynews · A morning edition for Kindle</h3>
+                  <p class="pc-desc" data-i18n="projects.dailynews.desc">I wanted to read the morning news on my Kindle. A scheduled Python workflow gathers articles on my interests, merges duplicate stories and sends one EPUB with a clickable front page.</p>
+                  <ul class="tag-row">
+                    <li>Python</li><li>GitHub Actions</li><li>EPUB</li>
+                  </ul>
+                  <div class="btn-row">
+                    <a href="https://github.com/McJack3d/PJT_dailynews" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">
+                      <svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>
+                      <span data-i18n="projects.dailynews.btn_view">See how it works</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div data-reveal>
+              <article class="project-card spot tilt">
+                <div class="pc-art pc-art-folio" aria-hidden="true">
+                  <svg class="gauges" viewBox="0 0 400 160">
+                    <defs>
+                      <linearGradient id="gauge-grad" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0" stop-color="#f87171"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#34d399"/>
+                      </linearGradient>
+                    </defs>
+                    <g class="gauge" transform="translate(80 112)"><path class="g-track" d="M-44 0A44 44 0 0 1 44 0"/><path class="g-arc" d="M-44 0A44 44 0 0 1 44 0"/><line class="needle" style="--a:-28deg" x1="0" y1="-36" x2="0" y2="0"/><circle class="g-hub" r="4.5"/></g>
+                    <g class="gauge" transform="translate(200 112)"><path class="g-track" d="M-44 0A44 44 0 0 1 44 0"/><path class="g-arc" d="M-44 0A44 44 0 0 1 44 0"/><line class="needle" style="--a:52deg" x1="0" y1="-36" x2="0" y2="0"/><circle class="g-hub" r="4.5"/></g>
+                    <g class="gauge" transform="translate(320 112)"><path class="g-track" d="M-44 0A44 44 0 0 1 44 0"/><path class="g-arc" d="M-44 0A44 44 0 0 1 44 0"/><line class="needle" style="--a:24deg" x1="0" y1="-36" x2="0" y2="0"/><circle class="g-hub" r="4.5"/></g>
+                  </svg>
+                </div>
+                <div class="pc-body">
+                  <h3 class="pc-title" data-i18n="projects.folio.title">Folio · Portfolio dashboard</h3>
+                  <p class="pc-desc" data-i18n="projects.folio.desc">Folio shows how much of a position’s return comes from the stock and how much comes from exchange rates. I use it to track holdings in euros and compare three scenarios for the next year.</p>
+                  <ul class="tag-row">
+                    <li>Python</li><li>Streamlit</li><li>Plotly</li>
+                  </ul>
+                  <div class="btn-row">
+                    <a href="https://epe2rarj8wzree4qty6ftd.streamlit.app/" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">
+                      <svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+                      <span data-i18n="projects.folio.btn_app">Open the app</span>
+                    </a>
+                    <a href="https://github.com/McJack3d/PJT_foliotracker" class="btn btn-link btn-sm" target="_blank" rel="noopener">
+                      <svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>
+                      <span data-i18n="projects.folio.btn_code">Source Code</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div data-reveal>
+              <article class="project-card spot tilt">
+                <div class="pc-art pc-art-trade" aria-hidden="true">
+                  <svg class="candles" id="art-candles" viewBox="0 0 400 160" preserveAspectRatio="none"></svg>
+                </div>
+                <div class="pc-body">
+                  <h3 class="pc-title" data-i18n="projects.tradbot.title">TRAD_BOT · Trading strategy research</h3>
+                  <p class="pc-desc" data-i18n="projects.tradbot.desc">I built a Python testbed for trading signals on Binance and Interactive Brokers. One experiment scores crypto news with FinBERT and a language model, then tests signals in a paper-trading account with position and loss limits.</p>
+                  <ul class="tag-row">
+                    <li>Python</li><li>FinBERT</li><li>SQLAlchemy</li>
+                  </ul>
+                  <div class="btn-row">
+                    <a href="https://github.com/McJack3d/PJT_tradingbot" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">
+                      <svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>
+                      <span data-i18n="projects.tradbot.btn_view">Explore the experiments</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="project-more" data-reveal>
+            <a href="https://github.com/McJack3d?tab=repositories" class="btn btn-ghost magnetic" target="_blank" rel="noopener">
+              <svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>
+              <span data-i18n="projects.github">Browse all repositories</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
       <section id="about" class="section">
         <div class="container">
           <header class="section-head" data-reveal>
-            <p class="section-kicker"><span class="idx">01</span><span data-i18n="nav.about">About</span></p>
-            <h2 class="section-title" data-i18n="about.headline">From raw data to products, pipelines and decisions.</h2>
+            <h2 class="section-title" data-i18n="about.headline">Working with customer and payment data</h2>
           </header>
 
           <div class="bento">
             <article class="tile tile-summary spot" data-reveal>
-              <p class="tile-label" data-i18n="about.title">Professional Summary</p>
-              <p class="summary-text" data-i18n="about.body">Data &amp; AI Professional with a proven track record in building scalable data products across the Beauty Tech and Financial sectors. Experienced in engineering robust data pipelines, enforcing strict data quality standards, and driving statistical analysis. Skilled in Python, SQL, and BI tools, with a strong passion for transforming complex data into actionable business insights.</p>
+              <p class="tile-label" data-i18n="about.title">How I work</p>
+              <p class="summary-text" data-i18n="about.body">At La Banque Postale, I worked with the payments team to turn recurring checks into dashboards. At L’Oréal, I use the same starting point for a data product. What does someone need to find, check or decide in their day-to-day work?</p>
               <p class="tile-foot">
                 <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
                 <span data-i18n="about.based">Based in Paris, France — mobile and open to relocation</span>
@@ -218,8 +398,8 @@
             </article>
 
             <article class="tile tile-stat spot" data-reveal>
-              <p class="stat-num" data-count="5.18" data-decimals="2" data-prefix="+" data-suffix="%">+5.18%</p>
-              <p class="stat-label" data-i18n="about.stat.mae">MAE improvement at the 5-day horizon, statistically significant in my MSc thesis</p>
+              <p class="stat-num" data-count="5.18" data-decimals="2" data-suffix="%">5.18%</p>
+              <p class="stat-label" data-i18n="about.stat.mae">lower five-day forecast error across the six small-cap stocks in my MSc study</p>
             </article>
 
             <article class="tile tile-stat spot" data-reveal>
@@ -238,7 +418,7 @@
               <div class="beyond-copy">
                 <p class="tile-label" data-i18n="about.beyond_label">Beyond work</p>
                 <p class="beyond-title"><span data-i18n="about.travel_title">Travel blog</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></p>
-                <p class="beyond-body" data-i18n="about.travel_body">Stories, photos and maps — 1 destination on 1 continent so far, updated monthly.</p>
+                <p class="beyond-body" data-i18n="about.travel_body">Photos, route maps and notes from my travels, starting with Vietnam.</p>
                 <ul class="chip-row">
                   <li class="chip chip-soft" data-i18n="skills.interest.finance">Finance &amp; investing</li>
                   <li class="chip chip-soft" data-i18n="skills.interest.calisthenics">Calisthenics</li>
@@ -274,11 +454,10 @@
         </div>
       </section>
 
-      <!-- 02 EXPERIENCE -->
+      <!-- EXPERIENCE -->
       <section id="experience" class="section">
         <div class="container">
           <header class="section-head" data-reveal>
-            <p class="section-kicker"><span class="idx">02</span><span data-i18n="nav.experience">Experience</span></p>
             <h2 class="section-title" data-i18n="exp.title">Professional Experience</h2>
           </header>
 
@@ -413,187 +592,10 @@
         </div>
       </section>
 
-      <!-- 03 PROJECTS -->
-      <section id="projects" class="section">
-        <div class="container">
-          <header class="section-head" data-reveal>
-            <p class="section-kicker"><span class="idx">03</span><span data-i18n="nav.projects">Projects</span></p>
-            <h2 class="section-title" data-i18n="projects.title">Selected projects</h2>
-          </header>
-
-          <div data-reveal>
-            <article class="project-feature spot">
-              <div class="pf-body">
-                <p class="pf-kicker"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="projects.featured">Featured · MSc Thesis · EDHEC 2026</span></p>
-                <h3 class="pf-title">Sentiment Analysis &amp; Short-Term Return Predictability in Small-Cap Nuclear Equities</h3>
-                <p class="pf-desc" data-i18n-html="projects.thesis.desc">Does FinBERT-derived news sentiment improve short-term return prediction for small-cap nuclear equities? This MSc thesis builds a fully reproducible five-phase pipeline — feasibility audit, data engineering (3,992 ticker-days, 25,885 news articles covering SMR, LEU, NNE), FinBERT sentiment scoring, LSTM training with chronological hold-out, and SHAP explainability. Key finding: sentiment augmentation yields a statistically significant average MAE improvement of <strong>+5.18%</strong> at the 5-day horizon; no aggregate benefit at the 1-day horizon. Hypothesis testing via Diebold-Mariano tests.</p>
-                <ul class="tag-row">
-                  <li>Python</li><li>FinBERT / NLP</li><li>LSTM</li><li>SHAP</li><li>Diebold-Mariano</li>
-                </ul>
-                <div class="btn-row">
-                  <a href="Images/Bredillot_Thesis_EDHEC_v3.pdf" class="btn btn-primary btn-sm" target="_blank" rel="noopener">
-                    <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>
-                    <span data-i18n="projects.thesis.btn_dl">Download Thesis (PDF)</span>
-                  </a>
-                  <a href="https://github.com/McJack3d/FIN_PP/tree/main/THES_SA" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">
-                    <svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>
-                    <span data-i18n="projects.thesis.btn_code">Source Code</span>
-                  </a>
-                </div>
-              </div>
-
-              <div class="pf-visual">
-                <dl class="pf-stats">
-                  <div><dt data-i18n="projects.stat.mae">MAE gain at 5 days</dt><dd class="stat-num" data-count="5.18" data-decimals="2" data-prefix="+" data-suffix="%">+5.18%</dd></div>
-                  <div><dt data-i18n="projects.stat.articles">news articles</dt><dd class="stat-num" data-count="25885">25,885</dd></div>
-                  <div><dt data-i18n="projects.stat.days">ticker-days</dt><dd class="stat-num" data-count="3992">3,992</dd></div>
-                  <div><dt data-i18n="projects.stat.tickers">tickers · SMR, LEU, NNE</dt><dd class="stat-num" data-count="3">3</dd></div>
-                </dl>
-                <div class="pipeline">
-                  <p class="pipeline-title" data-i18n="projects.pipeline">Five-phase reproducible pipeline</p>
-                  <ol class="pipeline-steps">
-                    <li><span class="step-n">01</span><span data-i18n="projects.p1">Feasibility audit</span></li>
-                    <li><span class="step-n">02</span><span data-i18n="projects.p2">Data engineering</span></li>
-                    <li><span class="step-n">03</span><span data-i18n="projects.p3">FinBERT sentiment scoring</span></li>
-                    <li><span class="step-n">04</span><span data-i18n="projects.p4">LSTM · chronological hold-out</span></li>
-                    <li><span class="step-n">05</span><span data-i18n="projects.p5">SHAP explainability</span></li>
-                  </ol>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div class="project-grid">
-            <div data-reveal>
-              <article class="project-card spot tilt">
-                <div class="pc-art pc-art-folio" aria-hidden="true">
-                  <svg class="gauges" viewBox="0 0 400 160">
-                    <defs>
-                      <linearGradient id="gauge-grad" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0" stop-color="#f87171"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#34d399"/>
-                      </linearGradient>
-                    </defs>
-                    <g class="gauge" transform="translate(80 112)"><path class="g-track" d="M-44 0A44 44 0 0 1 44 0"/><path class="g-arc" d="M-44 0A44 44 0 0 1 44 0"/><line class="needle" style="--a:-28deg" x1="0" y1="-36" x2="0" y2="0"/><circle class="g-hub" r="4.5"/></g>
-                    <g class="gauge" transform="translate(200 112)"><path class="g-track" d="M-44 0A44 44 0 0 1 44 0"/><path class="g-arc" d="M-44 0A44 44 0 0 1 44 0"/><line class="needle" style="--a:52deg" x1="0" y1="-36" x2="0" y2="0"/><circle class="g-hub" r="4.5"/></g>
-                    <g class="gauge" transform="translate(320 112)"><path class="g-track" d="M-44 0A44 44 0 0 1 44 0"/><path class="g-arc" d="M-44 0A44 44 0 0 1 44 0"/><line class="needle" style="--a:24deg" x1="0" y1="-36" x2="0" y2="0"/><circle class="g-hub" r="4.5"/></g>
-                  </svg>
-                </div>
-                <div class="pc-body">
-                  <h3 class="pc-title" data-i18n="projects.folio.title">Folio — Nuclear Portfolio Dashboard</h3>
-                  <p class="pc-desc" data-i18n="projects.folio.desc">A personal Streamlit dashboard for a nuclear-heavy equity portfolio, built to check from a phone or laptop. It values positions in EUR (splitting stock moves from currency moves), scores the broad market, the nuclear sector and the portfolio on a −100 to +100 bearish-to-bullish scale (trend, momentum, RSI, CNN Fear &amp; Greed, VIX), and sets bull, base and bear 12-month scenarios with volatility cones and vol-implied odds. News tone (VADER), StockTwits and Reddit hype round it out; the app keeps working when a data source is down, and the calculation code is unit-tested.</p>
-                  <ul class="tag-row">
-                    <li>Python</li><li>Streamlit</li><li>Plotly</li><li>yfinance</li><li>VADER</li>
-                  </ul>
-                  <div class="btn-row">
-                    <a href="https://epe2rarj8wzree4qty6ftd.streamlit.app/" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">
-                      <svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-                      <span data-i18n="projects.folio.btn_app">Open the app</span>
-                    </a>
-                    <a href="https://github.com/McJack3d/folio" class="btn btn-link btn-sm" target="_blank" rel="noopener">
-                      <svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>
-                      <span data-i18n="projects.folio.btn_code">Source Code</span>
-                    </a>
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            <div data-reveal>
-              <article class="project-card spot tilt">
-                <div class="pc-art pc-art-trade" aria-hidden="true">
-                  <svg class="candles" id="art-candles" viewBox="0 0 400 160" preserveAspectRatio="none"></svg>
-                </div>
-                <div class="pc-body">
-                  <h3 class="pc-title" data-i18n="projects.tradbot.title">TRAD_BOT — Algorithmic Trading Suite (Binance + IBKR)</h3>
-                  <p class="pc-desc" data-i18n="projects.tradbot.desc">A Python trading suite covering Binance funding-rate arbitrage, a BTC trend bot with a Streamlit dashboard, and IBKR equity sentiment trading. The latest addition is a small-cap crypto sentiment research bot: it screens Binance spot pairs using CryptoPanic/RSS news and a two-stage FinBERT → LLM pipeline, with spread and conviction filters, position limits, stop-losses and a daily-loss stop. The new bot is long/flat, spot-only and defaults to paper trading; its trading edge remains unproven.</p>
-                  <ul class="tag-row">
-                    <li>Python</li><li>Binance / IBKR</li><li>asyncio</li><li>SQLAlchemy</li><li>Streamlit</li>
-                  </ul>
-                  <div class="btn-row">
-                    <a href="https://github.com/McJack3d/PJT_tradingbot" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">
-                      <svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>
-                      <span data-i18n="projects.tradbot.btn_view">View on GitHub</span>
-                    </a>
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            <div data-reveal>
-              <article class="project-card spot tilt">
-                <div class="pc-art pc-art-health" aria-hidden="true">
-                  <div class="bars">
-                    <span style="--w:.92"></span><span style="--w:.64"></span><span style="--w:.78"></span><span style="--w:.41"></span><span style="--w:.7"></span>
-                  </div>
-                </div>
-                <div class="pc-body">
-                  <h3 class="pc-title" data-i18n="projects.n3gh.title">n3gh — Open, Science-Based Health Data</h3>
-                  <p class="pc-desc" data-i18n="projects.n3gh.desc">An open-source project making health data available to people looking for evidence-based advice and recommendations, instead of ad-driven content. Ships as a small, fast static site (GitHub Pages) with a comparison tool as its first building block, plus a bot module handling data automation behind the scenes. Actively evolving — more science-based tools are on the way.</p>
-                  <ul class="tag-row">
-                    <li>HTML/CSS/JS</li><li>Open Source</li><li>GitHub Pages</li>
-                  </ul>
-                  <div class="btn-row">
-                    <a href="https://n3gh.com/" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">
-                      <svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-                      <span data-i18n="projects.n3gh.btn_view">Visit website</span>
-                    </a>
-                    <a href="https://github.com/McJack3d/PJT_kleerer.io" class="btn btn-link btn-sm" target="_blank" rel="noopener">
-                      <svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>
-                      <span data-i18n="projects.n3gh.btn_code">Source Code</span>
-                    </a>
-                  </div>
-                </div>
-              </article>
-            </div>
-            <div data-reveal>
-              <article class="project-card spot tilt">
-                <div class="pc-art pc-art-news" aria-hidden="true">
-                  <svg class="paper" viewBox="0 0 400 160">
-                    <rect class="pp-sheet" x="128" y="18" width="144" height="124" rx="6"/>
-                    <rect class="pp-mast" x="144" y="32" width="112" height="10" rx="2"/>
-                    <path class="pp-rule" d="M144 50h112"/>
-                    <rect class="pp-img" x="144" y="58" width="52" height="36" rx="2"/>
-                    <g class="pp-lines">
-                      <path d="M204 60h52M204 68h52M204 76h40M204 84h52M204 92h30"/>
-                      <path d="M144 104h112M144 112h112M144 120h84M144 128h104"/>
-                    </g>
-                  </svg>
-                </div>
-                <div class="pc-body">
-                  <h3 class="pc-title" data-i18n="projects.dailynews.title">dailynews — A Personal Newspaper for Kindle</h3>
-                  <p class="pc-desc" data-i18n="projects.dailynews.desc">A personal daily newspaper built from my interests and delivered to my Kindle every morning, running free on a GitHub Actions schedule — no server, no app. Each run collects recent articles from a news search per interest plus RSS feeds, drops anything already sent, deduplicates the same story across outlets, ranks the best pieces per section, extracts the full text (respecting robots.txt; paywalled pieces fall back to summary + link), builds a clean EPUB with a clickable front page and emails it via Send to Kindle. Tested with pytest and linted with ruff in CI.</p>
-                  <ul class="tag-row">
-                    <li>Python</li><li>GitHub Actions</li><li>feedparser</li><li>trafilatura</li><li>EPUB</li>
-                  </ul>
-                  <div class="btn-row">
-                    <a href="https://github.com/McJack3d/PJT_dailynews" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">
-                      <svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>
-                      <span data-i18n="projects.dailynews.btn_view">View on GitHub</span>
-                    </a>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </div>
-
-          <div class="project-more" data-reveal>
-            <div>
-              <p class="project-more-title" data-i18n="projects.more_title">More in the pipeline</p>
-              <p class="project-more-body" data-i18n="projects.future.desc">This space is reserved for upcoming work in data science, quantitative finance and AI. Stay tuned — new projects are on the way.</p>
-            </div>
-            <a href="https://github.com/McJack3d" class="btn btn-ghost magnetic" target="_blank" rel="noopener">
-              <svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>
-              <span data-i18n="projects.github">View Projects on GitHub</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
       <!-- 04 EDUCATION -->
       <section id="education" class="section">
         <div class="container">
           <header class="section-head" data-reveal>
-            <p class="section-kicker"><span class="idx">04</span><span data-i18n="nav.education">Education</span></p>
             <h2 class="section-title" data-i18n="edu.title">Education</h2>
           </header>
 
@@ -635,7 +637,6 @@
       <section id="skills" class="section">
         <div class="container">
           <header class="section-head" data-reveal>
-            <p class="section-kicker"><span class="idx">05</span><span data-i18n="nav.skills">Skills</span></p>
             <h2 class="section-title" data-i18n="skills.title">Skills</h2>
           </header>
 
@@ -665,24 +666,24 @@
               <h3 class="skill-title"><svg class="ico" aria-hidden="true"><use href="#i-lang"/></svg><span data-i18n="skills.languages">Languages</span></h3>
               <ul class="lang-list">
                 <li style="--lvl:1">
-                  <div class="lang-line"><span class="lang-name"><span class="lang-flag" aria-hidden="true">🇫🇷</span>French</span><span class="lang-level" data-i18n="skills.lang.fr">Native</span></div>
+                  <div class="lang-line"><span class="lang-name"><span class="lang-flag" aria-hidden="true">🇫🇷</span><span data-i18n="skills.lang.name_fr">French</span></span><span class="lang-level" data-i18n="skills.lang.fr">Native</span></div>
                   <span class="meter" aria-hidden="true"><span></span></span>
                 </li>
                 <li style="--lvl:.86">
-                  <div class="lang-line"><span class="lang-name"><span class="lang-flag" aria-hidden="true">🇬🇧</span>English</span><span class="lang-level"><span data-i18n="skills.lang.en_level">Advanced (C1)</span></span></div>
+                  <div class="lang-line"><span class="lang-name"><span class="lang-flag" aria-hidden="true">🇬🇧</span><span data-i18n="skills.lang.name_en">English</span></span><span class="lang-level"><span data-i18n="skills.lang.en_level">Advanced (C1)</span></span></div>
                   <span class="meter" aria-hidden="true"><span></span></span>
                   <span class="lang-note">TOEIC 970 · TOEFL iBT 95</span>
                 </li>
                 <li style="--lvl:.66">
-                  <div class="lang-line"><span class="lang-name"><span class="lang-flag" aria-hidden="true">🇪🇸</span>Spanish</span><span class="lang-level" data-i18n="skills.lang.es">Intermediate (B2)</span></div>
+                  <div class="lang-line"><span class="lang-name"><span class="lang-flag" aria-hidden="true">🇪🇸</span><span data-i18n="skills.lang.name_es">Spanish</span></span><span class="lang-level" data-i18n="skills.lang.es">Intermediate (B2)</span></div>
                   <span class="meter" aria-hidden="true"><span></span></span>
                 </li>
                 <li style="--lvl:.3">
-                  <div class="lang-line"><span class="lang-name"><span class="lang-flag" aria-hidden="true">🇷🇺</span>Russian</span><span class="lang-level" data-i18n="skills.lang.ru">Elementary (A2)</span></div>
+                  <div class="lang-line"><span class="lang-name"><span class="lang-flag" aria-hidden="true">🇷🇺</span><span data-i18n="skills.lang.name_ru">Russian</span></span><span class="lang-level" data-i18n="skills.lang.ru">Elementary (A2)</span></div>
                   <span class="meter" aria-hidden="true"><span></span></span>
                 </li>
                 <li style="--lvl:.16">
-                  <div class="lang-line"><span class="lang-name"><span class="lang-flag" aria-hidden="true">🇷🇴</span>Romanian</span><span class="lang-level" data-i18n="skills.lang.ro">Beginner (A1)</span></div>
+                  <div class="lang-line"><span class="lang-name"><span class="lang-flag" aria-hidden="true">🇷🇴</span><span data-i18n="skills.lang.name_ro">Romanian</span></span><span class="lang-level" data-i18n="skills.lang.ro">Beginner (A1)</span></div>
                   <span class="meter" aria-hidden="true"><span></span></span>
                 </li>
               </ul>
@@ -750,7 +751,7 @@
       <section id="contact" class="section contact">
         <div class="container">
           <header class="section-head" data-reveal>
-            <p class="section-kicker"><span class="idx">06</span><span data-i18n="nav.contact">Contact</span></p>
+            <p class="section-kicker"><span data-i18n="nav.contact">Contact</span></p>
           </header>
           <h2 class="contact-title" data-reveal data-i18n="contact.banner_title">Let's work together</h2>
           <p class="contact-lead" data-reveal data-i18n="contact.open">Open to opportunities in data science, AI strategy, and data governance roles. Feel free to reach out!</p>
@@ -791,7 +792,7 @@
     <footer class="site-footer">
       <div class="container footer-row">
         <p class="footer-copy">&copy; <span data-year>2026</span> Alexandre BREDILLOT — <span data-i18n="footer.rights">All rights reserved.</span></p>
-        <nav class="footer-links" aria-label="Footer">
+        <nav class="footer-links" aria-label="Footer navigation" data-i18n-aria="nav.footer_label">
           <a href="travel.html"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><span data-i18n="nav.travel">Travel</span></a>
           <a href="#home" class="to-top"><span data-i18n="footer.top">Back to top</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
         </nav>
