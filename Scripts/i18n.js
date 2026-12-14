@@ -16,16 +16,16 @@
       'nav.main_label': 'Main navigation',
       'nav.footer_label': 'Footer navigation',
       'page.title': 'Alexandre Bredillot — Data products and applied AI',
+      'nav.dark': 'Dark mode',
       'nav.cmd': 'Open command menu',
 
       /* --- Hero (index) --- */
       'hero.now': 'Data Analytics Engineer · L’Oréal Beauty Tech',
       'hero.lead': 'Data products & applied AI',
-      'hero.desc': 'I built Find Your Customer to bring customer records together for teams at L’Oréal. My own projects range from comparing supplement prices to studying how financial news affects forecasts.',
+      'hero.desc': 'I built Find Your Customer to bring together customer data at L’Oréal. I also compare supplement prices and study how news affects stock forecasts.',
+      'hero.magnify': 'Magnify the ASCII archangel',
       'hero.btn_projects': 'View my projects',
-      'hero.demo_title': 'Compare supplements by active ingredient',
-      'hero.demo_link': 'Try n3gh',
-      'hero.demo_img': 'Images/n3gh-preview-en.webp',
+      'projects.n3gh.img': 'Images/n3gh-preview-en.webp',
 
       /* --- About --- */
       'about.title': 'How I work',
@@ -249,16 +249,16 @@
       'nav.main_label': 'Navigation principale',
       'nav.footer_label': 'Navigation de pied de page',
       'page.title': 'Alexandre Bredillot — Produits data et IA appliquée',
+      'nav.dark': 'Mode sombre',
       'nav.cmd': 'Ouvrir le menu de commandes',
 
       /* --- Hero (index) --- */
       'hero.now': 'Data Analytics Engineer · L’Oréal Beauty Tech',
       'hero.lead': 'Produits data et IA appliquée',
-      'hero.desc': 'Chez L’Oréal, j’ai conçu Find Your Customer pour réunir les données clients. Mes projets personnels vont d’un comparateur de compléments alimentaires à l’analyse de l’actualité financière.',
+      'hero.desc': 'Chez L’Oréal, j’ai créé Find Your Customer pour réunir les données clients. J’étudie aussi les prix des compléments et l’effet de l’actualité sur les prévisions boursières.',
+      'hero.magnify': 'Agrandir l’archange en ASCII',
       'hero.btn_projects': 'Voir mes projets',
-      'hero.demo_title': 'Comparer les compléments par principe actif',
-      'hero.demo_link': 'Essayer n3gh',
-      'hero.demo_img': 'Images/n3gh-preview-fr.webp',
+      'projects.n3gh.img': 'Images/n3gh-preview-fr.webp',
 
       /* --- About --- */
       'about.title': 'Mon approche',

@@ -102,7 +102,6 @@
     // hover transitions apply again (keeps .is-in for child animations)
     setTimeout(function () { el.removeAttribute('data-reveal'); el.style.removeProperty('--d'); }, 1100 + delay * 1000);
   }
-  // with "Reduce motion" on, CSS turns these into plain fades (no slide)
   if (!('IntersectionObserver' in window)) {
     revealEls.forEach(function (el) { el.classList.add('is-in'); });
   } else {
@@ -116,7 +115,7 @@
         revealer.unobserve(el);
         settle(el, delay);
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px 30px 0px' });
     revealEls.forEach(function (el) { revealer.observe(el); });
   }
 
@@ -149,7 +148,7 @@
       if (p < 1) requestAnimationFrame(step); else el._state = 'done';
     })(t0);
   }
-  if ('IntersectionObserver' in window) {
+  if (!reduceMotion && 'IntersectionObserver' in window) {
     var countIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
@@ -163,7 +162,7 @@
   }
 
   /* ------------------------------------------------------------------
-     Pointer effects: spotlight cards, tilt, magnetic buttons, cursor glow
+     Pointer effects: spotlight cards, tilt
      ------------------------------------------------------------------ */
   if (finePointer) {
     document.addEventListener('pointermove', function (e) {
@@ -175,7 +174,7 @@
     }, { passive: true });
   }
 
-  // large pointer-driven movement (tilt, magnetic pull) stays off with "Reduce motion"
+  // large pointer-driven movement stays off with "Reduce motion"
   if (finePointer && !reduceMotion) {
     qsa('.tilt').forEach(function (el) {
       el.addEventListener('pointermove', function (e) {
@@ -186,36 +185,35 @@
       });
       el.addEventListener('pointerleave', function () { el.style.transform = ''; });
     });
-
-    qsa('.magnetic').forEach(function (el) {
-      el.addEventListener('pointermove', function (e) {
-        var r = el.getBoundingClientRect();
-        var dx = e.clientX - (r.left + r.width / 2);
-        var dy = e.clientY - (r.top + r.height / 2);
-        el.style.transform = 'translate(' + (dx * 0.18).toFixed(1) + 'px,' + (dy * 0.3).toFixed(1) + 'px)';
-      });
-      el.addEventListener('pointerleave', function () { el.style.transform = ''; });
-    });
   }
 
-  if (finePointer) {
-    var glow = qs('.cursor-glow');
-    if (glow) {
-      var gx = window.innerWidth / 2, gy = window.innerHeight / 2, tx = gx, ty = gy, glowRaf = 0;
-      var glowStep = function () {
-        gx += (tx - gx) * 0.14;
-        gy += (ty - gy) * 0.14;
-        glow.style.transform = 'translate3d(' + gx.toFixed(1) + 'px,' + gy.toFixed(1) + 'px,0)';
-        glowRaf = Math.abs(tx - gx) + Math.abs(ty - gy) > 0.4 ? requestAnimationFrame(glowStep) : 0;
-      };
-      window.addEventListener('pointermove', function (e) {
-        tx = e.clientX; ty = e.clientY;
-        if (!glow.classList.contains('is-on')) { gx = tx; gy = ty; glow.classList.add('is-on'); }
-        if (!glowRaf) glowRaf = requestAnimationFrame(glowStep);
-      }, { passive: true });
-      document.addEventListener('mouseout', function (e) { if (!e.relatedTarget) glow.classList.remove('is-on'); });
+  // Magnify the tapped point. The icon and keyboard default to the face.
+  var engraving = qs('.engraving');
+  function moveLens(e) {
+    var rect = engraving.getBoundingClientRect();
+    var x = (e.clientX - rect.left) / rect.width;
+    var y = (e.clientY - rect.top) / rect.height;
+    engraving.style.setProperty('--x', clamp(x, .18, .82) * 100 + '%');
+    engraving.style.setProperty('--y', clamp(y, .18, .82) * 100 + '%');
+  }
+  function closeLens() {
+    engraving.setAttribute('aria-pressed', 'false');
+  }
+  engraving.addEventListener('click', function (e) {
+    if (engraving.getAttribute('aria-pressed') === 'true') return closeLens();
+    if (e.detail && !e.target.closest('.lens-icon')) {
+      moveLens(e);
+    } else {
+      engraving.style.removeProperty('--x');
+      engraving.style.removeProperty('--y');
     }
-  }
+    engraving.setAttribute('aria-pressed', 'true');
+  });
+  engraving.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'mouse' && engraving.getAttribute('aria-pressed') === 'true') moveLens(e);
+  });
+  engraving.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLens(); });
+  engraving.addEventListener('blur', closeLens);
 
   /* ------------------------------------------------------------------
      Experience: collapse long highlight lists
@@ -309,7 +307,7 @@
     series.forEach(function (s) { min = Math.min(min, s.l); max = Math.max(max, s.h); });
     var Y = function (v) { return 18 + (1 - (v - min) / (max - min)) * (Hv - 36); };
     var html = '<defs><linearGradient id="candle-area" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0" stop-color="#8c85ff" stop-opacity=".28"/><stop offset="1" stop-color="#8c85ff" stop-opacity="0"/></linearGradient></defs>';
+      '<stop offset="0" stop-color="var(--accent-2)" stop-opacity=".28"/><stop offset="1" stop-color="var(--accent-2)" stop-opacity="0"/></linearGradient></defs>';
     var pts = [];
     series.forEach(function (s, k) {
       var x = step * k + step / 2, up = s.c >= s.o, cls = up ? 'up' : 'down';
