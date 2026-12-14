@@ -22,7 +22,7 @@
       /* --- Hero (index) --- */
       'hero.now': 'Data Analytics Engineer · L’Oréal Beauty Tech',
       'hero.lead': 'Data products & applied AI',
-      'hero.desc': 'I built Find Your Customer to bring together customer data at L’Oréal. I also compare supplement prices and study how news affects stock forecasts.',
+      'hero.desc': 'I built n3gh, an independent supplement comparison tool. At L’Oréal, I developed Find Your Customer to bring customer data together.',
       'hero.magnify': 'Magnify the ASCII archangel',
       'hero.btn_projects': 'View my projects',
       'projects.n3gh.img': 'Images/n3gh-preview-en.webp',
@@ -135,7 +135,7 @@
 
       /* --- Projects --- */
       'projects.title': 'Selected projects',
-      'projects.featured': 'MSc thesis · EDHEC, 2026',
+      'projects.thesis.kicker': 'MSc thesis · EDHEC, 2026',
       'projects.pipeline': 'Five-phase reproducible pipeline',
       'projects.p1': 'Feasibility audit',
       'projects.p2': 'Data engineering',
@@ -157,6 +157,7 @@
       'projects.folio.desc': 'Folio shows how much of a position’s return comes from the stock and how much comes from exchange rates. I use it to track holdings in euros and compare three scenarios for the next year.',
       'projects.folio.btn_app': 'Open the app',
       'projects.folio.btn_code': 'Source Code',
+      'projects.n3gh.kicker': 'Independent web app · FR / EN',
       'projects.n3gh.title': 'n3gh · Supplement comparison',
       'projects.n3gh.desc': 'Supplement labels use different doses and pack sizes. I built a bilingual comparison tool that shows the price per unit of active ingredient alongside the scoring method. Shoppers can check the catalogue offline in store.',
       'projects.n3gh.url': 'https://n3gh.com/compare/en/',
@@ -255,7 +256,7 @@
       /* --- Hero (index) --- */
       'hero.now': 'Data Analytics Engineer · L’Oréal Beauty Tech',
       'hero.lead': 'Produits data et IA appliquée',
-      'hero.desc': 'Chez L’Oréal, j’ai créé Find Your Customer pour réunir les données clients. J’étudie aussi les prix des compléments et l’effet de l’actualité sur les prévisions boursières.',
+      'hero.desc': 'J’ai créé n3gh, un comparateur indépendant de compléments alimentaires. Chez L’Oréal, j’ai développé Find Your Customer pour réunir les données clients.',
       'hero.magnify': 'Agrandir l’archange en ASCII',
       'hero.btn_projects': 'Voir mes projets',
       'projects.n3gh.img': 'Images/n3gh-preview-fr.webp',
@@ -368,7 +369,7 @@
 
       /* --- Projects --- */
       'projects.title': 'Projets sélectionnés',
-      'projects.featured': 'Mémoire de MSc · EDHEC, 2026',
+      'projects.thesis.kicker': 'Mémoire de MSc · EDHEC, 2026',
       'projects.pipeline': 'Pipeline reproductible en cinq phases',
       'projects.p1': 'Audit de faisabilité',
       'projects.p2': 'Ingénierie des données',
@@ -390,6 +391,7 @@
       'projects.folio.desc': 'Folio distingue la variation du cours d’une action de l’effet du taux de change. Je m’en sers pour suivre mes positions en euros et comparer trois scénarios sur douze mois.',
       'projects.folio.btn_app': 'Ouvrir l’app',
       'projects.folio.btn_code': 'Code source',
+      'projects.n3gh.kicker': 'Application indépendante · FR / EN',
       'projects.n3gh.title': 'n3gh · Comparateur de compléments alimentaires',
       'projects.n3gh.desc': 'Les dosages et les formats varient d’une marque à l’autre. J’ai créé un comparateur bilingue qui affiche le prix par quantité de principe actif et détaille la méthode de notation. En magasin, le catalogue se consulte aussi hors ligne.',
       'projects.n3gh.url': 'https://n3gh.com/compare/fr/',
