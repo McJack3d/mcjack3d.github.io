@@ -1,4 +1,4 @@
-/* The archangel becomes a winged sword. Every pose is a function of scroll
+/* The archangel, the eye and the seraph. Every pose is a function of scroll
    distance, so a gesture, a keyboard jump and a reverse scroll all agree. */
 (() => {
   'use strict';
@@ -12,15 +12,16 @@
   const ctx = canvas.getContext('2d');
   if (!ctx || location.protocol === 'file:' || !CSS.supports('overflow', 'clip') || !CSS.supports('height', '1svh')) return;
 
-  // Logical drawing area is 600 x 600 plus a 60-unit margin on each side.
+  // Logical drawing area is 600 x 600 plus a 180-unit margin on each side.
   const TAU = Math.PI * 2;
   const mix = (a, b, t) => a + (b - a) * t;
   function ease(a, b, value) {
     const t = Math.max(0, Math.min(1, (value - a) / (b - a)));
     return t * t * (3 - 2 * t);
   }
-  let ink, gold, ground, atlas, plates, previous, frame, start, end;
-  const marks = ' .:-=+*xX0H&#%@MW';
+  let ink, gold, ground, enamel, gleam, atlas, plates, iris, wheel, feather;
+  let previous, frame, start, end, magnification;
+  const marks = ' .:-=+*xX0H&#%@MW/|<>~^';
   const cell = 32;
 
   // Cache a small set of transparent letter stamps. The animation never
@@ -30,21 +31,27 @@
     ink = theme.getPropertyValue('--text').trim();
     gold = theme.getPropertyValue('--accent-2').trim();
     ground = theme.getPropertyValue('--bg').trim();
+    const night = document.documentElement.dataset.theme === 'dark';
+    enamel = night ? '#369ba7' : '#1c6273';
+    gleam = night ? '#affbde' : '#193950';
     atlas = document.createElement('canvas');
     atlas.width = marks.length * cell;
-    atlas.height = cell * 2;
+    atlas.height = cell * 4;
     const pen = atlas.getContext('2d');
     pen.font = 'bold 29px monospace';
     pen.textAlign = 'center';
-    [gold, ink].forEach((color, layer) => {
+    [gold, ink, enamel, gleam].forEach((color, layer) => {
       pen.fillStyle = color;
       for (let i = 1; i < marks.length; i++) pen.fillText(marks[i], (i + .5) * cell, layer * cell + 26);
     });
+    iris = makeIris();
+    wheel = makeWheel();
+    feather = makeFeather();
   }
 
-  function stamp(index, tone, x, y, size, alpha) {
-    ctx.globalAlpha = alpha;
-    ctx.drawImage(atlas, index * cell, tone * cell, cell, cell, x - size / 2, y - size / 2, size, size);
+  function stamp(index, tone, x, y, size, alpha, pen = ctx) {
+    pen.globalAlpha = alpha;
+    pen.drawImage(atlas, index * cell, tone * cell, cell, cell, x - size / 2, y - size / 2, size, size);
   }
 
   // Read the two ASCII prints, including the denser face grid, only once.
@@ -61,10 +68,10 @@
         const y = 600 * (m.f + Number(line.getAttribute('y')) * m.d) / box.height;
         for (let i = 0; i < row.length; i++) {
           const index = marks.indexOf(row[i]);
-          if (index < 1 || random() > .19 * m.a) continue;
+          if (index < 1 || random() > .1 * m.a) continue;
           const x = 600 * (m.e + (i + .5) * step * m.a) / box.width;
           points.push({ x, y, index, tone: index > 10 ? 1 : 0,
-            phase: random() * TAU, radius: 90 + random() * 192,
+            phase: random() * TAU, radius: random(),
             delay: random() * .1 + (600 - x + y) / 11000 });
         }
       });
@@ -96,43 +103,386 @@
     ctx.restore();
   }
 
-  function orbit(x, y, radius, turn, alpha) {
+  // Etch the fine details once per palette. Only the transformations,
+  // eyelids and flying letters change on each scroll frame.
+  function texture(pixels, span, draw) {
+    const sheet = document.createElement('canvas');
+    sheet.width = sheet.height = pixels;
+    const pen = sheet.getContext('2d');
+    pen.translate(pixels / 2, pixels / 2);
+    pen.scale(pixels / span, pixels / span);
+    draw(pen);
+    return sheet;
+  }
+
+  function ring(pen, radius, color, width, opacity) {
+    pen.globalAlpha = opacity;
+    pen.lineWidth = width;
+    pen.strokeStyle = color;
+    pen.beginPath();
+    pen.arc(0, 0, radius, 0, TAU);
+    pen.stroke();
+  }
+
+  function glow(x, y, radius, color, opacity) {
+    if (opacity <= 0) return;
+    const light = ctx.createRadialGradient(x, y, 0, x, y, radius);
+    light.addColorStop(0, color);
+    light.addColorStop(.4, color + '64');
+    light.addColorStop(1, color + '00');
+    ctx.globalAlpha = opacity;
+    ctx.fillStyle = light;
+    ctx.fillRect(x - radius, y - radius, 2 * radius, 2 * radius);
+  }
+
+  function makeIris() {
+    return texture(1152, 256, pen => {
+      // Broken radial fibres. Vary their lengths and group the colours in
+      // sectors so the iris retains its relief as the camera moves through.
+      const depths = pen.createRadialGradient(0, 0, 29, 0, 0, 124);
+      depths.addColorStop(0, ground);
+      depths.addColorStop(.28, gold + '66');
+      depths.addColorStop(.53, enamel + 'a0');
+      depths.addColorStop(1, ground);
+      pen.fillStyle = depths;
+      pen.beginPath();
+      pen.arc(0, 0, 124, 0, TAU);
+      pen.fill();
+      for (let i = 0; i < 192; i++) {
+        pen.rotate(TAU / 192);
+        const strand = .5 + .5 * Math.sin(i * 83.3 + Math.sin(i * .83));
+        const rim = 60 + 15 * strand + 6 * Math.cos(i * .47);
+        for (let j = 0; j < 19; j++) {
+          const r = 30 + 4.85 * j + 1.7 * Math.sin(4 * i + j);
+          const light = Math.cos(i * 5 + j * 7.9);
+          const tone = r < rim ? (light > .54 ? 1 : 0) : (strand > .75 ? 3 : 2);
+          const index = [18, 12, 8, 3, 10, 15, 5][(i * 13 + j * 31) % 7];
+          stamp(index, tone, 1.4 * Math.sin(r * .13 + i * .3), r,
+            4 + .026 * r, .38 + .4 * strand + .2 * light, pen);
+        }
+      }
+      for (const r of [112, 115, 121, 124]) ring(pen, r, gold, r === 121 ? 2 : .8, .9);
+      for (let i = 0; i < 96; i++) {
+        pen.rotate(TAU / 96);
+        stamp(i % 4 ? 4 : 7, i % 4 ? 0 : 1, 0, 118, i % 4 ? 5 : 10, .95, pen);
+      }
+    });
+  }
+
+  // A pierced aureole of gold rays, pearl chains and concentric rosettes.
+  function makeWheel() {
+    return texture(1280, 800, pen => {
+      for (const r of [154, 158, 197, 200, 202, 228, 230, 268, 272, 298]) {
+        ring(pen, r, gold, r === 228 ? 1.6 : .8, r > 270 ? .45 : .8);
+      }
+      for (let i = 0; i < 240; i++) {
+        pen.rotate(TAU / 240);
+        const major = i % 20 === 0;
+        const length = major ? 364 : 262 + 29 * Math.sin(i * 23) + 35 * Math.cos(i * TAU / 20);
+        pen.globalAlpha = major ? .95 : .35 + .2 * Math.cos(i * 3);
+        pen.strokeStyle = gold;
+        pen.lineWidth = major ? 1.3 : .8;
+        pen.beginPath();
+        pen.moveTo(0, 159);
+        pen.lineTo(0, 193);
+        pen.moveTo(0, 234);
+        pen.lineTo(0, length);
+        pen.stroke();
+        stamp(i % 4 ? 5 : 13, i % 4 ? 0 : 1, 0, 215, i % 4 ? 6 : 9, .88, pen);
+        stamp(i % 3 ? 2 : 5, 0, 0, length + 8, 7, .82, pen);
+        if (!major) continue;
+        pen.strokeStyle = gold;
+        pen.fillStyle = ground;
+        pen.globalAlpha = .9;
+        pen.beginPath();
+        pen.moveTo(0, 242);
+        pen.lineTo(9, 298);
+        pen.lineTo(0, 344);
+        pen.lineTo(-9, 298);
+        pen.closePath();
+        pen.fill();
+        pen.stroke();
+        stamp(14, 3, 0, 298, 13, 1, pen);
+        stamp(6, 1, 0, 282, 8, 1, pen);
+      }
+      for (let i = 0; i < 24; i++) {
+        pen.rotate(TAU / 24);
+        pen.globalAlpha = .53;
+        pen.lineWidth = .9;
+        pen.beginPath();
+        pen.ellipse(0, 186, 36, 83, 0, 0, TAU);
+        pen.stroke();
+      }
+    });
+  }
+
+  function aureole(radius, turn, opacity) {
+    if (opacity <= 0) return;
     ctx.save();
-    ctx.translate(x, y);
     ctx.rotate(turn);
-    ctx.strokeStyle = gold;
-    ctx.lineWidth = .85;
-    for (const scale of [.79, .84, 1, 1.025]) {
-      ctx.globalAlpha = alpha * (scale === 1 ? .9 : .45);
-      ctx.beginPath();
-      ctx.arc(0, 0, radius * scale, 0, TAU);
-      ctx.stroke();
-    }
-    for (let i = 0; i < 120; i++) {
-      ctx.rotate(TAU / 120);
-      const major = i % 10 === 0;
-      const length = major ? 1.28 : i % 5 === 0 ? 1.14 : 1 + .07 * Math.cos(i * 1.4);
-      ctx.globalAlpha = alpha * (major ? .95 : .42);
-      ctx.beginPath();
-      ctx.moveTo(0, radius * .86);
-      ctx.lineTo(0, radius * length);
-      ctx.stroke();
-      if (major) star(0, radius * 1.05, 7, alpha);
+    ctx.globalAlpha = opacity;
+    ctx.drawImage(wheel, -radius, -radius, 2 * radius, 2 * radius);
+    for (let i = 0; i < 12; i++) {
+      ctx.rotate(TAU / 12);
+      star(0, .745 * radius, (i % 3 ? 9 : 20) * radius / 400, opacity);
     }
     ctx.restore();
   }
 
-  // The blade first follows the sword in the original print. Its reflection
-  // travels to the tip, then the whole sword rises into the centre.
-  function sword(t) {
-    const reveal = ease(0, .13, t);
-    const rise = ease(.2, .61, t);
-    const x = mix(125, 300, rise);
-    const y = mix(283, 248, rise);
+  function awakening(t, points) {
+    if (t >= .37) return;
+    const spark = ease(0, .052, t) * (1 - ease(.115, .2, t));
+    const rise = ease(.008, .16, t);
+    star(-175 + 87 * rise, 278 - 450 * rise, 64, spark);
     ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(-.29 * Math.sin(Math.PI * rise));
-    ctx.scale(1 + rise * .28, 1 + rise * .07);
+    ctx.translate(-88 * (1 - rise), -172 * (1 - rise));
+    aureole(125 + 200 * rise, -rise, spark * .77);
+    ctx.restore();
+    // Lift the typeset characters along curved paths into the new halo.
+    points.forEach((g, i) => {
+      const p = ease(.006 + g.delay * .41, .242 + g.delay * .57, t);
+      if (p <= 0 || p >= 1) return;
+      const a = g.phase + 2.5 * p;
+      const r = 162 + 120 * g.radius;
+      const x = mix(g.x - 300, r * Math.cos(a), p);
+      const y = mix(g.y - 300, r * Math.sin(a), p);
+      const swell = Math.sin(Math.PI * p);
+      stamp(g.index, g.tone, x, y, 6 + 8 * swell * g.radius, .93 * swell);
+    });
+  }
+
+  function lids(open, alpha) {
+    // At rest both eyelids follow the same curve.
+    const edge = (x, top) => {
+      const bulge = (1 - x * x) * (1 - .3 * x * x);
+      return bulge * (29 - (top ? 157 : -74) * open);
+    };
+    const outline = new Path2D();
+    for (const top of [true, false]) {
+      const sign = top ? -1 : 1;
+      for (let i = -54; i <= 54; i++) {
+        const u = -sign * i / 54;
+        const y = edge(u, top);
+        const x = u * 259;
+        outline.lineTo(x, y);
+        const depth = 1 - u * u;
+        const length = (top ? 28 : 18) * depth + (i % 6 === 0 ? 34 : 5) * open;
+        ctx.globalAlpha = alpha * .65;
+        ctx.strokeStyle = gold;
+        ctx.lineWidth = i % 6 ? .7 : 1.25;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.quadraticCurveTo(x + u * length * .5, y + sign * length * .5, x + u * length, y + sign * length);
+        ctx.stroke();
+        stamp(i % 2 ? 10 : 14, 1, x, y + sign * 2, 8, alpha);
+        stamp(i % 3 ? 7 : 12, 0, x, y + sign * (6 + 9 * depth), 8, alpha);
+        if (i % 6 === 0) stamp(6, 1, x + u * length, y + sign * (length + 4), 12, alpha);
+      }
+    }
+    outline.closePath();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = gold;
+    ctx.lineWidth = 2;
+    ctx.stroke(outline);
+    ctx.clip(outline);
+  }
+
+  const dilation = t => 55 - 18 * ease(.28, .365, t) + 29 * ease(.406, .53, t);
+  const dolly = t => Math.exp(2.4 * Math.pow(ease(.417, .636, t), 1.4));
+
+  function vision(t) {
+    if (t < .115 || t >= .637) return;
+    const alpha = ease(.115, .217, t) * (1 - ease(.565, .637, t));
+    const open = ease(.192, .333, t);
+    const focus = ease(.417, .636, t);
+    const zoom = dolly(t);
+    const gaze = 35 * (1 - ease(.28, .39, t)) - 14 * Math.sin(Math.PI * ease(.39, .475, t));
+    ctx.save();
+    ctx.scale(zoom, zoom);
+    ctx.translate(-gaze * focus, 7 * (1 - 1 / zoom));
+    glow(0, 0, 322, gold, .15 * alpha);
+    aureole(410, 2.8 * (t - .39), alpha * .9);
+    aureole(270, -3.4 * (t - .39), alpha * .55);
+    star(-261, 0, 35, alpha);
+    star(261, 0, 35, alpha);
+    lids(open, alpha);
+    ctx.fillStyle = ground;
+    ctx.fillRect(-265, -148, 530, 276);
+    glow(0, 0, 239, enamel, alpha * .23);
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 48; i++) {
+        ctx.globalAlpha = alpha * (.22 + .27 * Math.cos(i * 1.32) ** 2);
+        ctx.strokeStyle = gold;
+        ctx.lineWidth = .85;
+        ctx.beginPath();
+        const y = (i - 24) * 5;
+        ctx.moveTo(side * 68, y);
+        ctx.quadraticCurveTo(side * 166, y * .86, side * 251, y * .08);
+        ctx.stroke();
+      }
+    }
+    ctx.translate(gaze, -7);
+    ctx.save();
+    ctx.rotate(3.2 * (t - .33) + focus);
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(iris, -128, -128, 256, 256);
+    ctx.restore();
+    const pupil = dilation(t);
+    ring(ctx, pupil + 5, gold, 1.1, alpha);
+    ring(ctx, pupil, ink, 3, alpha);
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = ground;
+    ctx.fill();
+    const glint = alpha * (1 - ease(.425, .53, t));
+    star(-31, -34, 32, glint);
+    star(-44, -15, 9, glint);
+    star(50, 37, 12, glint);
+    ctx.restore();
+  }
+
+  // Look down the axis of the pupil. Letters follow a helix in depth,
+  // each leaving a longer trail as it comes close to the camera.
+  function passage(t, points) {
+    if (t <= .414 || t >= .837) return;
+    const alpha = ease(.414, .526, t) * (1 - ease(.69, .837, t));
+    const travel = (t - .47) * 8;
+    const aperture = (dilation(t) - 2) * dolly(t);
+    ctx.save();
+    ctx.translate(0, -7);
+    if (aperture < 670) {
+      ctx.beginPath();
+      ctx.arc(0, 0, aperture, 0, TAU);
+      ctx.clip();
+    }
+    const burst = ease(.485, .612, t) * (1 - ease(.616, .76, t));
+    glow(0, 0, 260, enamel, .54 * burst);
+    for (let k = 0; k < 4; k++) {
+      const z = .72 + k * .5 - travel;
+      if (z < .11) continue;
+      const r = 147 / z;
+      if (r > 960) continue;
+      aureole(r, .56 * k - travel * .82, burst * .58 * (1 - ease(480, 960, r)));
+    }
+    for (let i = 0; i < points.length; i++) {
+      const g = points[i];
+      const z = g.radius * 3.2 + .1 - travel;
+      if (z < .09) continue;
+      const r = (38 + (i % 7) * 9) / z;
+      if (r > aperture || r > 488) continue;
+      const a = g.phase + z * .68 - travel * .36;
+      const x = r * Math.cos(a);
+      const y = r * Math.sin(a);
+      const light = alpha * Math.min(.95, .7 / z) * (1 - ease(.8, 1, r / Math.min(488, aperture)));
+      if (z < .6) {
+        ctx.globalAlpha = light * .58;
+        ctx.strokeStyle = i % 4 ? gold : gleam;
+        ctx.lineWidth = .4 / z;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        const speed = 1 - .085 / z;
+        ctx.lineTo(x * speed, y * speed);
+        ctx.stroke();
+      }
+      stamp(g.index, i % 4 ? g.tone : 3, x, y, 7.5 / z, light);
+    }
+    star(0, 0, 12 + burst * 96, alpha);
+    ctx.restore();
+  }
+
+  // A single curved quill, drawn in rows of progressively lighter type.
+  // The gold shaft, blue vanes and tiny eye repeat at three different scales.
+  function makeFeather() {
+    const sheet = document.createElement('canvas');
+    sheet.width = 720;
+    sheet.height = 240;
+    const pen = sheet.getContext('2d');
+    pen.scale(2.25, 2.25);
+    pen.translate(8, 31);
+    const y = u => 47 * Math.sin(u * Math.PI);
+    const w = u => 21 * Math.pow(Math.sin(u * Math.PI), .75);
+    // Knock out the quills behind this one to keep the barbs legible.
+    pen.fillStyle = ground;
+    pen.beginPath();
+    for (let i = 0; i <= 50; i++) pen.lineTo(6 * i, y(i / 50) - w(i / 50));
+    for (let i = 50; i >= 0; i--) pen.lineTo(6 * i, y(i / 50) + w(i / 50));
+    pen.fill();
+    for (let i = 0; i <= 65; i++) {
+      const u = i / 65;
+      const edge = w(u);
+      for (let k = -4; k <= 4; k++) {
+        const d = Math.abs(k);
+        if (d * 1.9 > edge) continue;
+        const x = 300 * u + d * 1.9;
+        const index = [14, 12, 17, 7, 5][d];
+        const tone = d === 0 || (k === -1 && u > .39) || (k === -3 && u > .62) ? 1 :
+          k > 1 && u < .67 ? 2 : 0;
+        stamp(index, tone, x, y(u) + k * edge * .249, 7.6 + (i % 2), .97 - .06 * d, pen);
+      }
+    }
+    pen.translate(237, y(.79));
+    pen.rotate(-.38);
+    pen.scale(1.7, 1);
+    ring(pen, 7.3, gold, 1, 1);
+    pen.fillStyle = ground;
+    pen.fill();
+    ring(pen, 5, enamel, 2, 1);
+    stamp(6, 3, 0, 0, 10, 1, pen);
+    return sheet;
+  }
+
+  // Pairs open from the shoulders in sequence. Each primary has a
+  // separate hinge and a foreshortened length as it swings towards us.
+  function fans(t, side) {
+    ctx.save();
+    ctx.scale(side, 1);
+    for (const pair of [0, 2, 1]) {
+      const up = pair === 0;
+      const down = pair === 2;
+      const count = up ? 12 : 15;
+      for (let i = 0; i < count; i++) {
+        const f = i / (count - 1);
+        const delay = pair * .034 + f * .038;
+        const opening = ease(.588 + delay, .863 + delay, t);
+        if (!opening) continue;
+        const bend = Math.sin(f * Math.PI);
+        const x = up ? 132 - 61 * f + 48 * bend :
+          down ? 97 - 37 * f + 77 * bend : 300 - 186 * f + 65 * bend;
+        const y = up ? -270 + 238 * f :
+          down ? 289 - 239 * f : -100 + 180 * f;
+        const lift = (1 - opening) * (down ? -.7 : up ? 1.68 : 1.2);
+        const angle = Math.atan2(y, x) + lift - .17 * Math.sin(opening * Math.PI);
+        const length = Math.hypot(x, y) * (1 - .028 * (i % 2));
+        const projection = .2 + .8 * Math.sin(opening * Math.PI / 2);
+        ctx.save();
+        ctx.translate(14 + 9 * bend, (down ? 11 : up ? -11 : 0));
+        ctx.rotate(angle);
+        ctx.scale(length / 300 * projection, (down ? -1 : 1) * (.8 + .33 * bend) * projection);
+        ctx.globalAlpha = ease(0, .56, opening);
+        ctx.drawImage(feather, -8, -31, 320, 240 / 2.25);
+        const fire = Math.max(0, 1 - 19 * Math.abs(t - (.833 + delay)));
+        if (fire > 0) star(289, 5, 28, fire);
+        ctx.restore();
+      }
+      // Coverts form a smaller, overlapping fan at the shoulder.
+      for (let i = 0; i < 10; i++) {
+        const f = i / 9;
+        const open = ease(.65 + .09 * f, .86 + .07 * f, t);
+        if (!open) continue;
+        ctx.save();
+        ctx.rotate((up ? -1.27 : down ? .62 : -.33) + f * .77 + .48 * (1 - open));
+        ctx.scale((.43 - .2 * f) * open, (down ? -1 : 1) * open * .34);
+        ctx.globalAlpha = open;
+        ctx.drawImage(feather, -8, -31, 320, 240 / 2.25);
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+  }
+
+  function sword(t) {
+    const reveal = ease(.578, .681, t);
+    ctx.save();
+    ctx.scale(1.18, 1);
     ctx.globalAlpha = reveal;
     ctx.strokeStyle = gold;
     ctx.lineWidth = 1;
@@ -148,7 +498,6 @@
     steel.addColorStop(.5, ground);
     steel.addColorStop(1, gold);
     shape('M-10 8 L-6 254 L0 311 L6 254 L10 8Z', steel);
-    ctx.globalAlpha = rise;
     shape('M-5 -114 L-6 -22 L6 -22 L5 -114Z', ground);
     for (let i = 0; i < 12; i++) {
       ctx.beginPath();
@@ -167,103 +516,46 @@
     }
     shape('M0 -38 L23 0 L0 54 L-23 0Z', ground);
     shape('M0 -20 L13 0 L0 30 L-13 0Z', steel);
-    star(0, 0, 42 + 26 * Math.sin(rise * Math.PI), reveal);
-    star(0, 306 * ease(.01, .22, t), 55, reveal * (1 - rise));
-    star(0, -125, 25, rise);
-    star(0, 309 * ease(.63, .93, t), 48, ease(.61, .68, t) * (1 - ease(.92, 1, t)));
+    ring(ctx, 14, gold, 1, reveal);
+    ctx.fillStyle = enamel;
+    ctx.fill();
+    ctx.globalAlpha = reveal;
+    ctx.drawImage(iris, -14, -14, 28, 28);
+    ring(ctx, 5, ink, 1, reveal);
+    ctx.fillStyle = ground;
+    ctx.fill();
+    star(-4, -5, 13, reveal);
+    star(0, -124, 26, reveal);
+    const fire = ease(.8, .88, t) * (1 - ease(.93, 1, t));
+    star(0, 306 * ease(.831, .962, t), 61, fire);
     ctx.restore();
   }
 
-  // Three overlapping ranks of feathers. Each quill has its own hinge,
-  // taper and delay. The two sides open symmetrically around the hilt.
-  function featherPoints() {
-    const points = [];
-    for (let rank = 0; rank < 3; rank++) {
-      const scale = [1, .72, .46][rank];
-      for (let i = 0; i < 17; i++) {
-        const f = i / 16;
-        const ax = 28 + (1 - f) * 90 * scale;
-        const ay = (-50 + 86 * f) * scale;
-        const bx = (292 + 70 * f - 292 * f * f - 8 * (i % 2)) * scale;
-        const by = (-218 + 520 * f - 92 * f * f) * scale;
-        const count = Math.floor(35 * scale);
-        for (let j = 0; j < count; j++) {
-          const u = j / count;
-          const arch = Math.sin(Math.PI * u);
-          const cx = mix(ax, bx, u) + 32 * f * scale * arch;
-          const cy = mix(ay, by, u) + (50 - 72 * f) * scale * arch;
-          const tangent = Math.atan2(by - ay + (50 - 72 * f) * scale * Math.PI * Math.cos(Math.PI * u),
-            bx - ax + 32 * f * scale * Math.PI * Math.cos(Math.PI * u));
-          const width = 17 * scale * Math.pow(arch, .68);
-          for (let k = -2; k <= 2; k++) {
-            if (Math.abs(k) * 3 > width) continue;
-            const offset = k * width * .44;
-            points.push({
-              x: cx - offset * Math.sin(tangent), y: cy + offset * Math.cos(tangent),
-              index: k === 0 ? 13 : k === -1 ? 10 : k === 1 ? 7 : 5,
-              tone: k === 0 || k === -1 ? 1 : 0,
-              scale, f, u
-            });
-          }
-        }
-      }
+  function seraph(t, points) {
+    if (t <= .56) return;
+    const reveal = ease(.56, .749, t);
+    const size = .03 + .97 * ease(.564, .809, t) + .055 * Math.sin(Math.PI * ease(.638, .93, t));
+    ctx.save();
+    ctx.translate(0, -7 - 17 * reveal);
+    ctx.scale(size, size);
+    glow(0, 0, 344, gold, .15 * reveal);
+    aureole(380, (t - 1) * 2.7, .74 * reveal);
+    aureole(234, (1 - t) * 4, .94 * reveal);
+    // A wave of loose characters travels out with the opening feathers.
+    const scatter = ease(.685, .825, t) * (1 - ease(.865, 1, t));
+    const wave = ease(.68, 1, t);
+    for (let i = 0; scatter > 0 && i < points.length; i += 4) {
+      const g = points[i];
+      const a = g.phase + (1 - wave) * .66;
+      const r = (122 + 288 * wave) * (.41 + .69 * g.radius);
+      stamp(g.index, g.tone, r * Math.cos(a), r * Math.sin(a), 5 + g.radius * 8, scatter * .84);
     }
-    return points;
-  }
-
-  let feathers;
-  function wings(t) {
-    if (t <= .36) return;
-    let hinge, span, cos, sin, opacity;
-    for (const point of feathers) {
-      if (hinge !== point.f) {
-        hinge = point.f;
-        const open = ease(.36 + .14 * hinge, .82 + .13 * hinge, t);
-        const angle = (1 - open) * (1.04 - .38 * hinge) - .12 * Math.sin(Math.PI * open);
-        span = ease(0, .8, open);
-        cos = Math.cos(angle);
-        sin = Math.sin(angle);
-        opacity = ease(.01, .5, open);
-      }
-      if (!opacity) continue;
-      // The primaries emerge edge-on and swing forward in depth.
-      const distance = 720 / (720 + (1 - span) * point.u * 270);
-      const x = (point.x * cos - point.y * sin) * (.34 + .66 * span) * distance;
-      const y = (point.x * sin + point.y * cos) * distance;
-      const shine = Math.max(0, 1 - 8 * Math.abs(point.u - (t - .69) * 4));
-      const size = (6 + point.scale * 2.2 + shine * 3) * distance;
-      const alpha = opacity * (.46 + .53 * point.u);
-      const tone = shine > .25 ? 1 : point.tone;
-      stamp(point.index, tone, 300 + x, 248 + y, size, alpha);
-      stamp(point.index, tone, 300 - x, 248 + y, size, alpha);
-    }
-    ctx.globalAlpha = 1;
-  }
-
-  // Project the print's letters onto three inclined orbits. Depth changes
-  // both the apparent size and the speed as the letters pass the viewer.
-  function flight(t, points) {
-    if (t <= .04 || t >= .94) return;
-    points.forEach((g, i) => {
-      const p = ease(.04 + g.delay, .68 + g.delay, t);
-      if (!p || p === 1) return;
-      const a = g.phase + p * TAU * 1.15;
-      const tilt = (i % 3 - 1) * .79 - .22 + p;
-      const z = g.radius * Math.sin(a);
-      const depth = 670 / (670 - z);
-      const rx = g.radius * Math.cos(a) * depth;
-      const ry = z * .33 * depth;
-      const orbitX = 300 + rx * Math.cos(tilt) - ry * Math.sin(tilt);
-      const orbitY = 280 + rx * Math.sin(tilt) + ry * Math.cos(tilt);
-      const spread = ease(0, .43, p);
-      const gather = ease(.54, 1, p);
-      const target = feathers[i % feathers.length];
-      const x = mix(mix(g.x, orbitX, spread), 300 + (i % 2 ? 1 : -1) * target.x, gather);
-      const y = mix(mix(g.y, orbitY, spread), 248 + target.y, gather);
-      const alpha = ease(0, .1, p) * (1 - ease(.77, 1, p));
-      stamp(g.index, g.tone, x, y, (6 + 4 * spread) * depth, alpha * Math.min(.95, depth * .78));
-    });
-    ctx.globalAlpha = 1;
+    fans(t, -1);
+    fans(t, 1);
+    glow(0, 0, 132, gold, .62 * reveal);
+    sword(t);
+    star(0, 0, 84, reveal * (1 - ease(.76, .895, t)));
+    ctx.restore();
   }
 
   function paint() {
@@ -272,16 +564,23 @@
     const t = Math.max(0, Math.min(1, (window.scrollY - start) / (end - start)));
     if (previous === t) return;
     previous = t;
-    ctx.clearRect(-60, -60, 720, 720);
-    art.style.setProperty('--ink-opacity', 1 - ease(.1, .42, t));
+    ctx.clearRect(-180, -180, 960, 960);
+    art.style.setProperty('--ink-opacity', 1 - ease(.057, .216, t));
     art.style.setProperty('--turn', t * 90 + 'deg');
+    art.style.setProperty('--sky', .78 - .74 * ease(.08, .235, t));
     if (!t) return;
-    const rise = ease(.15, .55, t);
-    orbit(mix(212, 300, rise), mix(127, 248, rise), mix(89, 190, rise), t * 1.55, ease(0, .14, t));
-    orbit(300, 248, 103, -t * 2.6, rise);
-    wings(t);
-    flight(t, plates[document.documentElement.dataset.theme]);
-    sword(t);
+    const points = plates[document.documentElement.dataset.theme];
+    const scale = mix(1, magnification, ease(.15, .33, t));
+    ctx.save();
+    // On a tall phone, centre the eye between the navigation and the fold.
+    const offset = mobile.matches ? 77 * ease(.18, .34, t) * (1 - ease(.71, .97, t)) : 0;
+    ctx.translate(300, 300 + offset);
+    ctx.scale(scale, scale);
+    awakening(t, points);
+    vision(t);
+    passage(t, points);
+    seraph(t, points);
+    ctx.restore();
   }
 
   function schedule() {
@@ -294,12 +593,14 @@
     const pin = parseFloat(getComputedStyle(art).top);
     const intro = hero.querySelector('.hero-copy').getBoundingClientRect();
     const entry = intro.bottom + scrollY;
-    start = mobile.matches ? Math.max(0, entry - innerHeight * .42) : 0;
+    const width = art.offsetWidth;
+    magnification = mobile.matches ? Math.min(1.17, innerWidth * .88 / width) : 1;
+    start = mobile.matches ? Math.max(0, entry - Math.min(innerHeight * .61, 510)) : 0;
     end = mobile.matches ? entry - pin + travel : travel;
-    const size = Math.round(art.offsetWidth * 1.2 * Math.min(devicePixelRatio, 2));
+    const size = Math.round(width * 1.6 * Math.min(devicePixelRatio, 2));
     if (canvas.width !== size) canvas.width = canvas.height = size;
-    const scale = size / 720;
-    ctx.setTransform(scale, 0, 0, scale, size / 12, size / 12);
+    const scale = size / 960;
+    ctx.setTransform(scale, 0, 0, scale, size * 3 / 16, size * 3 / 16);
     previous = null;
     schedule();
   }
@@ -309,7 +610,7 @@
     hero.classList.toggle('has-scene', !motion.matches);
     if (motion.matches) {
       window.removeEventListener('scroll', schedule);
-      ctx.clearRect(-60, -60, 720, 720);
+      ctx.clearRect(-180, -180, 960, 960);
       return;
     }
     window.addEventListener('scroll', schedule, { passive: true });
@@ -326,10 +627,13 @@
       const dark = sample(svg, '.night');
       const light = sample(svg, '.paper');
       if (!dark.length || !light.length || plates) return;
-      feathers = featherPoints();
       plates = { dark, light };
       canvas.setAttribute('aria-hidden', 'true');
-      image.after(canvas);
+      const gilding = document.createElement('span');
+      gilding.className = 'gilding';
+      gilding.setAttribute('aria-hidden', 'true');
+      gilding.addEventListener('animationend', () => gilding.remove(), { once: true });
+      image.after(gilding, canvas);
       activate();
     } catch {
       // Keep the original print if the SVG is unavailable or malformed.
