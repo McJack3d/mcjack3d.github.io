@@ -184,7 +184,7 @@
           <h1 class="hero-name">Alexandre <em>Bredillot</em></h1>
           <p class="hero-lead" data-i18n="hero.lead">Data products &amp; applied AI</p>
 
-          <p class="hero-desc" data-i18n="hero.desc">I built Find Your Customer to bring together customer data at L’Oréal. I also compare supplement prices and study how news affects stock forecasts.</p>
+          <p class="hero-desc" data-i18n="hero.desc">I built n3gh, an independent supplement comparison tool. At L’Oréal, I developed Find Your Customer to bring customer data together.</p>
 
           <div class="hero-cta">
             <a class="btn btn-primary" href="#projects">
@@ -232,65 +232,65 @@
             </header>
             <article class="project-feature">
               <div class="pf-body">
-                <p class="pf-kicker"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="projects.featured">MSc thesis · EDHEC, 2026</span></p>
-                <h3 class="pf-title" data-i18n="projects.thesis.title">Can the news help forecast nuclear stock returns?</h3>
-                <p class="pf-desc" data-i18n-html="projects.thesis.desc">I tested whether news sentiment improves forecasts for six small-cap nuclear stocks. Adding FinBERT scores lowered the mean absolute error by <strong>5.18% on average at five days</strong>. The reduction was statistically significant for four of the six stocks. At one day, the model showed no overall improvement.</p>
+                <p class="pf-kicker"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="projects.n3gh.kicker">Independent web app · FR / EN</span></p>
+                <h3 class="pf-title" data-i18n="projects.n3gh.title">n3gh · Supplement comparison</h3>
+                <p class="pf-desc" data-i18n="projects.n3gh.desc">Supplement labels use different doses and pack sizes. I built a bilingual comparison tool that shows the price per unit of active ingredient alongside the scoring method. Shoppers can check the catalogue offline in store.</p>
                 <ul class="tag-row">
-                  <li>Python</li><li>FinBERT / NLP</li><li>LSTM</li><li>SHAP</li><li>Diebold-Mariano</li>
+                  <li>Python</li><li>JavaScript</li><li>GitHub Pages</li>
                 </ul>
                 <div class="btn-row">
-                  <a href="Images/Bredillot_Thesis_EDHEC_v3.pdf" class="btn btn-primary btn-sm" target="_blank" rel="noopener">
-                    <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>
-                    <span data-i18n="projects.thesis.btn_dl">Read the thesis (PDF)</span>
+                  <a href="https://n3gh.com/compare/en/" data-i18n-href="projects.n3gh.url" class="btn btn-primary btn-sm" target="_blank" rel="noopener">
+                    <svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+                    <span data-i18n="projects.n3gh.btn_view">Try the comparator</span>
                   </a>
-                  <a href="https://github.com/McJack3d/THE_nuclearsentimentforecast/tree/main/THES_SA" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">
+                  <a href="https://github.com/McJack3d/PJT_kleerer.io" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">
                     <svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>
-                    <span data-i18n="projects.thesis.btn_code">Explore the analysis</span>
+                    <span data-i18n="projects.n3gh.btn_code">Source Code</span>
                   </a>
                 </div>
               </div>
-
-              <div class="pf-visual">
-                <dl class="pf-stats">
-                  <div><dt data-i18n="projects.stat.mae">lower five-day forecast error</dt><dd class="stat-num" data-count="5.18" data-decimals="2" data-suffix="%">5.18%</dd></div>
-                  <div><dt data-i18n="projects.stat.articles">news articles</dt><dd class="stat-num" data-count="25885">25,885</dd></div>
-                  <div><dt data-i18n="projects.stat.days">daily stock observations</dt><dd class="stat-num" data-count="3992">3,992</dd></div>
-                  <div><dt data-i18n="projects.stat.tickers">stocks in the full dataset</dt><dd class="stat-num" data-count="9">9</dd></div>
-                </dl>
-                <div class="pipeline">
-                  <p class="pipeline-title" data-i18n="projects.pipeline">Five-phase reproducible pipeline</p>
-                  <ol class="pipeline-steps">
-                    <li><span class="step-n">01</span><span data-i18n="projects.p1">Feasibility audit</span></li>
-                    <li><span class="step-n">02</span><span data-i18n="projects.p2">Data engineering</span></li>
-                    <li><span class="step-n">03</span><span data-i18n="projects.p3">FinBERT sentiment scoring</span></li>
-                    <li><span class="step-n">04</span><span data-i18n="projects.p4">LSTM · chronological hold-out</span></li>
-                    <li><span class="step-n">05</span><span data-i18n="projects.p5">SHAP explainability</span></li>
-                  </ol>
-                </div>
-              </div>
+              <a class="pc-art-health" href="https://n3gh.com/compare/en/" data-i18n-href="projects.n3gh.url" data-i18n-aria="projects.n3gh.btn_view" aria-label="Try the comparator" target="_blank" rel="noopener">
+                <img src="Images/n3gh-preview-en.webp" data-i18n-src="projects.n3gh.img" alt="" loading="lazy" width="1040" height="740">
+              </a>
             </article>
           </div>
 
           <div class="project-grid">
             <div data-reveal>
               <article class="project-card spot tilt">
-                <a class="pc-art pc-art-health" href="https://n3gh.com/compare/en/" data-i18n-href="projects.n3gh.url" data-i18n-aria="projects.n3gh.btn_view" aria-label="Try the comparator" target="_blank" rel="noopener">
-                  <img src="Images/n3gh-preview-en.webp" data-i18n-src="projects.n3gh.img" alt="" loading="lazy" width="1040" height="740">
-                </a>
+                <div class="pc-art pc-art-thesis">
+                  <dl class="thesis-stats">
+                    <div><dt data-i18n="projects.stat.mae">lower five-day forecast error</dt><dd class="stat-num" data-count="5.18" data-decimals="2" data-suffix="%">5.18%</dd></div>
+                    <div><dt data-i18n="projects.stat.articles">news articles</dt><dd class="stat-num" data-count="25885">25,885</dd></div>
+                    <div><dt data-i18n="projects.stat.days">daily stock observations</dt><dd class="stat-num" data-count="3992">3,992</dd></div>
+                    <div><dt data-i18n="projects.stat.tickers">stocks in the full dataset</dt><dd class="stat-num" data-count="9">9</dd></div>
+                  </dl>
+                </div>
                 <div class="pc-body">
-                  <h3 class="pc-title" data-i18n="projects.n3gh.title">n3gh · Supplement comparison</h3>
-                  <p class="pc-desc" data-i18n="projects.n3gh.desc">Supplement labels use different doses and pack sizes. I built a bilingual comparison tool that shows the price per unit of active ingredient alongside the scoring method. Shoppers can check the catalogue offline in store.</p>
+                  <p class="thesis-label"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="projects.thesis.kicker">MSc thesis · EDHEC, 2026</span></p>
+                  <h3 class="pc-title" data-i18n="projects.thesis.title">Can the news help forecast nuclear stock returns?</h3>
+                  <p class="pc-desc" data-i18n-html="projects.thesis.desc">I tested whether news sentiment improves forecasts for six small-cap nuclear stocks. Adding FinBERT scores lowered the mean absolute error by <strong>5.18% on average at five days</strong>. The reduction was statistically significant for four of the six stocks. At one day, the model showed no overall improvement.</p>
                   <ul class="tag-row">
-                    <li>Python</li><li>JavaScript</li><li>GitHub Pages</li>
+                    <li>Python</li><li>FinBERT / NLP</li><li>LSTM</li><li>SHAP</li><li>Diebold-Mariano</li>
                   </ul>
+                  <details class="thesis-method">
+                    <summary data-i18n="projects.pipeline">Five-phase reproducible pipeline</summary>
+                    <ol class="pipeline-steps">
+                      <li><span class="step-n">01</span><span data-i18n="projects.p1">Feasibility audit</span></li>
+                      <li><span class="step-n">02</span><span data-i18n="projects.p2">Data engineering</span></li>
+                      <li><span class="step-n">03</span><span data-i18n="projects.p3">FinBERT sentiment scoring</span></li>
+                      <li><span class="step-n">04</span><span data-i18n="projects.p4">LSTM · chronological hold-out</span></li>
+                      <li><span class="step-n">05</span><span data-i18n="projects.p5">SHAP explainability</span></li>
+                    </ol>
+                  </details>
                   <div class="btn-row">
-                    <a href="https://n3gh.com/compare/en/" data-i18n-href="projects.n3gh.url" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">
-                      <svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-                      <span data-i18n="projects.n3gh.btn_view">Try the comparator</span>
+                    <a href="Images/Bredillot_Thesis_EDHEC_v3.pdf" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">
+                      <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>
+                      <span data-i18n="projects.thesis.btn_dl">Read the thesis (PDF)</span>
                     </a>
-                    <a href="https://github.com/McJack3d/PJT_kleerer.io" class="btn btn-link btn-sm" target="_blank" rel="noopener">
+                    <a href="https://github.com/McJack3d/THE_nuclearsentimentforecast/tree/main/THES_SA" class="btn btn-link btn-sm" target="_blank" rel="noopener">
                       <svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>
-                      <span data-i18n="projects.n3gh.btn_code">Source Code</span>
+                      <span data-i18n="projects.thesis.btn_code">Explore the analysis</span>
                     </a>
                   </div>
                 </div>
