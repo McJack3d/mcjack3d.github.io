@@ -500,7 +500,7 @@ main { position: relative; z-index: 1; }
   .has-scene .hero-inner::after {
     content: "";
     grid-column: 1 / -1;
-    height: clamp(640px, 106svh, 1050px);
+    height: clamp(780px, 125svh, 1230px);
   }
   .has-scene .hero-art, .has-scene .hero-copy {
     position: sticky;
@@ -537,23 +537,40 @@ main { position: relative; z-index: 1; }
     .has-scene .hero-copy { position: relative; top: auto; }
     .has-scene .hero-inner { padding-bottom: 54px; }
     .has-scene .lens-icon { right: max(-8%, -18px); }
-    .has-scene .hero-art { top: clamp(90px, 29svh, 272px); }
-    .has-scene .hero-inner::after { height: clamp(470px, 82svh, 820px); }
+    .has-scene .hero-art {
+      --pin: clamp(90px, 29svh, 272px);
+      top: var(--pin);
+      max-width: calc(100svh - var(--pin) - 32px);
+    }
+    .has-scene .hero-inner::after { height: clamp(605px, 102svh, 1000px); }
   }
   @media (min-width: 761px) and (max-width: 980px) {
     .has-scene .hero-art { width: 98%; margin-inline: auto; }
   }
   @media (min-width: 761px) and (max-height: 740px) {
+    .has-scene .hero-inner { padding-top: 12px; }
     .has-scene .hero-copy { top: calc(var(--nav-h) + 10px); }
     .has-scene .hero-art {
+      align-self: start;
       top: calc(var(--nav-h) + 12px);
       max-width: max(180px, calc(100svh - var(--nav-h) - 42px));
       margin-inline: auto;
     }
   }
   @media (min-width: 761px) and (max-height: 500px) {
-    .has-scene .hero-inner::after { height: 440px; }
+    .has-scene .hero-inner::after { height: 550px; }
   }
+}
+.celestial-field {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.celestial-field[width="0"] { display: none; }
+@media print, (prefers-reduced-motion: reduce) {
+  .celestial-field { display: none; }
 }
 .engraving canvas {
   position: absolute;
@@ -561,15 +578,16 @@ main { position: relative; z-index: 1; }
   width: 160%;
   max-width: none;
   height: 160%;
-  mask-image: radial-gradient(closest-side, #000 68%, transparent 100%);
+  /* Keep the magnified face clear of the social links above the art. */
+  --copy-mask: linear-gradient(to bottom, transparent 17%, #000 24%);
+  mask-image: radial-gradient(closest-side, #000 68%, transparent 100%), var(--copy-mask);
+  mask-composite: intersect;
   pointer-events: none;
 }
 /* Let the field extend to the screen edge while keeping the copy clear. */
 @media (min-width: 761px) {
   .engraving canvas {
-    mask-image: radial-gradient(closest-side, #000 68%, transparent 100%),
-      linear-gradient(to right, transparent 14%, #000 19%);
-    mask-composite: intersect;
+    --copy-mask: linear-gradient(to right, transparent 18.75%, #000 23%);
   }
 }
 .engraving[aria-pressed="true"] :is(canvas, .gilding) { visibility: hidden; }

@@ -13,7 +13,9 @@
   const mobile = matchMedia('(max-width: 760px)');
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
-  if (!ctx || location.protocol === 'file:' || !CSS.supports('overflow', 'clip') || !CSS.supports('height', '1svh')) return;
+  const field = document.createElement('canvas');
+  const sky = field.getContext('2d');
+  if (!ctx || !sky || location.protocol === 'file:' || !CSS.supports('overflow', 'clip') || !CSS.supports('height', '1svh')) return;
 
   // Logical drawing area is 600 x 600 plus a 180-unit margin on each side.
   const TAU = Math.PI * 2;
@@ -22,7 +24,7 @@
     const t = Math.max(0, Math.min(1, (value - a) / (b - a)));
     return t * t * (3 - 2 * t);
   }
-  let ink, gold, ground, enamel, gleam, atlas, plates, iris, wheel, feather;
+  let ink, gold, ground, enamel, gleam, atlas, plates, iris, wheel, feather, engravingPrint, portrait;
   let previous, frame, start, end, magnification, camera;
   const marks = ' .:-=+*xX0H&#%@MW/|<>~^';
   const cell = 32;
@@ -47,6 +49,9 @@
       pen.fillStyle = color;
       for (let i = 1; i < marks.length; i++) pen.fillText(marks[i], (i + .5) * cell, layer * cell + 26);
     });
+    // Rasterise the SVG at two resolutions once, not on every zoom step.
+    engravingPrint = texture(1664, 600, pen => pen.drawImage(image, -300, -300, 600, 600));
+    portrait = texture(1440, 120, pen => pen.drawImage(image, -300 - eye.x, -300 - eye.y, 600, 600));
     iris = makeIris();
     wheel = makeWheel();
     feather = makeFeather();
@@ -73,7 +78,7 @@
           const index = marks.indexOf(row[i]);
           if (index < 1 || random() > .1 * m.a) continue;
           const x = 600 * (m.e + (i + .5) * step * m.a) / box.width;
-          points.push({ x, y, index, tone: index > 10 ? 1 : 0,
+          points.push({ index, tone: index > 10 ? 1 : 0,
             phase: random() * TAU, radius: random(),
             delay: random() * .1 + (600 - x + y) / 11000 });
         }
@@ -82,28 +87,28 @@
     return points;
   }
 
-  function star(x, y, r, strength) {
+  function star(x, y, r, strength, pen = ctx) {
     if (strength <= 0) return;
-    ctx.save();
-    ctx.translate(x, y);
-    const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
+    pen.save();
+    pen.translate(x, y);
+    const glow = pen.createRadialGradient(0, 0, 0, 0, 0, r);
     glow.addColorStop(0, ink);
     glow.addColorStop(.15, gold);
     glow.addColorStop(1, gold + '00');
-    ctx.fillStyle = glow;
-    ctx.globalAlpha = strength * .48;
-    ctx.fillRect(-r, -r, 2 * r, 2 * r);
-    ctx.globalAlpha = strength;
-    ctx.fillStyle = ink;
+    pen.fillStyle = glow;
+    pen.globalAlpha = strength * .48;
+    pen.fillRect(-r, -r, 2 * r, 2 * r);
+    pen.globalAlpha = strength;
+    pen.fillStyle = ink;
     for (let i = 0; i < 8; i++) {
-      ctx.rotate(TAU / 8);
-      ctx.beginPath();
-      ctx.moveTo(-r * .045, 0);
-      ctx.lineTo(0, (i % 2 ? 1 : .38) * r);
-      ctx.lineTo(r * .045, 0);
-      ctx.fill();
+      pen.rotate(TAU / 8);
+      pen.beginPath();
+      pen.moveTo(-r * .045, 0);
+      pen.lineTo(0, (i % 2 ? 1 : .38) * r);
+      pen.lineTo(r * .045, 0);
+      pen.fill();
     }
-    ctx.restore();
+    pen.restore();
   }
 
   // Etch the fine details once per palette. Only the transformations,
@@ -127,15 +132,15 @@
     pen.stroke();
   }
 
-  function glow(x, y, radius, color, opacity) {
+  function glow(x, y, radius, color, opacity, pen = ctx) {
     if (opacity <= 0) return;
-    const light = ctx.createRadialGradient(x, y, 0, x, y, radius);
+    const light = pen.createRadialGradient(x, y, 0, x, y, radius);
     light.addColorStop(0, color);
     light.addColorStop(.4, color + '64');
     light.addColorStop(1, color + '00');
-    ctx.globalAlpha = opacity;
-    ctx.fillStyle = light;
-    ctx.fillRect(x - radius, y - radius, 2 * radius, 2 * radius);
+    pen.globalAlpha = opacity;
+    pen.fillStyle = light;
+    pen.fillRect(x - radius, y - radius, 2 * radius, 2 * radius);
   }
 
   function makeIris() {
@@ -232,26 +237,71 @@
     ctx.restore();
   }
 
-  function awakening(t, points) {
-    if (t >= .37) return;
-    const spark = ease(0, .052, t) * (1 - ease(.115, .2, t));
-    const rise = ease(.008, .16, t);
-    star(-175 + 87 * rise, 278 - 450 * rise, 64, spark);
-    ctx.save();
-    ctx.translate(-88 * (1 - rise), -172 * (1 - rise));
-    aureole(125 + 200 * rise, -rise, spark * .77);
-    ctx.restore();
-    // Lift the typeset characters along curved paths into the new halo.
-    points.forEach((g, i) => {
-      const p = ease(.006 + g.delay * .41, .242 + g.delay * .57, t);
-      if (p <= 0 || p >= 1) return;
-      const a = g.phase + 2.5 * p;
-      const r = 162 + 120 * g.radius;
-      const x = mix(g.x - 300, r * Math.cos(a), p);
-      const y = mix(g.y - 300, r * Math.sin(a), p);
-      const swell = Math.sin(Math.PI * p);
-      stamp(g.index, g.tone, x, y, 6 + 8 * swell * g.radius, .93 * swell);
-    });
+  // Coordinates from the engraving projected onto the 600-unit square.
+  // The downcast lid is below and left of the halo's centre.
+  const tip = { x: 125.5 - 300, y: 594 - 300 };
+  const eye = { x: 175 - 300, y: 147 - 300, angle: -.81 };
+  const approach = t => ease(.138, .302, t);
+  const closeUp = t => Math.exp(3.77 * approach(t));
+  const tilt = t => eye.angle * (1 - ease(.195, .305, t));
+
+  function awakening(t) {
+    if (t <= 0 || t >= .304) return;
+    const rise = ease(.014, .12, t);
+    const contact = ease(.097, .12, t) * (1 - ease(.128, .163, t));
+    const lock = ease(.138, .228, t);
+    const x = mix(tip.x, eye.x, rise) * (1 - lock);
+    const y = mix(tip.y, eye.y, rise) * (1 - lock);
+
+    // Keep the face visible all the way to impact. Use the same point as
+    // the camera pivot and gradually level the closed lid for the next shot.
+    if (t >= .117 && t < .284) {
+      const zoom = closeUp(t);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(tilt(t) - eye.angle);
+      ctx.scale(zoom, zoom);
+      const alpha = ease(.117, .136, t) * (1 - ease(.215, .284, t));
+      const detail = ease(.236, .246, t);
+      if (detail < 1) {
+        ctx.globalAlpha = alpha * (1 - detail);
+        ctx.drawImage(engravingPrint, -300 - eye.x, -300 - eye.y, 600, 600);
+      }
+      if (detail > 0) {
+        ctx.globalAlpha = alpha * detail;
+        ctx.drawImage(portrait, -60, -60, 120, 120);
+      }
+      ctx.restore();
+    }
+
+    // A single straight flight, with a short, tapered wake of gold type.
+    if (t < .143) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(Math.atan2(eye.x - tip.x, tip.y - eye.y));
+      const trail = Math.sin(Math.PI * rise);
+      const length = Math.min((tip.y - eye.y) * rise, 142 * trail);
+      const light = ctx.createLinearGradient(0, 0, 0, Math.max(1, length));
+      light.addColorStop(0, ink);
+      light.addColorStop(1, gold + '00');
+      ctx.fillStyle = light;
+      ctx.fillRect(-1.35, 0, 2.7, length);
+      for (let i = 1; i < 32; i++) {
+        const f = i / 32;
+        stamp(i % 3 ? 5 : 6, i % 2, Math.sin(17 * i) * (3 + 9 * f), f * length, 11 - 5 * f, (1 - f) * trail);
+      }
+      ctx.restore();
+    }
+    const intensity = ease(0, .012, t) * (1 - ease(.245, .304, t));
+    const radius = 44 + 21 * Math.sin(Math.PI * rise) + 35 * contact - 25 * lock;
+    glow(x, y, radius * 2, gold, intensity * (.14 + .26 * contact));
+    star(x, y, radius, intensity);
+    if (contact > 0) {
+      ctx.save();
+      ctx.translate(x, y);
+      ring(ctx, 9 + 56 * ease(.109, .163, t), gold, 1, contact * .8);
+      ctx.restore();
+    }
   }
 
   function lids(open, alpha) {
@@ -290,18 +340,22 @@
     ctx.clip(outline);
   }
 
-  const dilation = t => 55 - 18 * ease(.28, .365, t) + 29 * ease(.406, .53, t);
+  const dilation = t => 55 - 18 * ease(.318, .392, t) + 29 * ease(.406, .53, t);
   const dolly = t => Math.exp(2.4 * Math.pow(ease(.417, .636, t), 1.4));
 
   function vision(t) {
-    if (t < .115 || t >= .637) return;
-    const alpha = ease(.115, .217, t) * (1 - ease(.565, .637, t));
-    const open = ease(.192, .333, t);
+    if (t < .21 || t >= .637) return;
+    const alpha = ease(.21, .285, t) * (1 - ease(.565, .637, t));
+    const open = ease(.284, .379, t);
     const focus = ease(.417, .636, t);
     const zoom = dolly(t);
-    const gaze = 35 * (1 - ease(.28, .39, t)) - 14 * Math.sin(Math.PI * ease(.39, .475, t));
+    const gaze = 35 * (1 - ease(.315, .405, t)) - 14 * Math.sin(Math.PI * ease(.39, .475, t));
     ctx.save();
-    ctx.scale(zoom, zoom);
+    // A 12-unit lash line becomes the 518-unit celestial eyelid.
+    const span = Math.min(1, 12 * closeUp(t) / 518);
+    ctx.rotate(tilt(t));
+    ctx.scale(zoom * span, zoom * span);
+    ctx.translate(0, -29 * (1 - open));
     ctx.translate(-gaze * focus, 7 * (1 - 1 / zoom));
     glow(0, 0, 322, gold, .15 * alpha);
     aureole(410, 2.8 * (t - .39), alpha * .9);
@@ -336,7 +390,7 @@
     ctx.globalAlpha = alpha;
     ctx.fillStyle = ground;
     ctx.fill();
-    const glint = alpha * (1 - ease(.425, .53, t));
+    const glint = alpha * open * (1 - ease(.425, .53, t));
     star(-31, -34, 32, glint);
     star(-44, -15, 9, glint);
     star(50, 37, 12, glint);
@@ -534,12 +588,14 @@
     ctx.restore();
   }
 
+  const hiltY = t => -7 - 17 * ease(.56, .749, t);
+
   function seraph(t, points) {
     if (t <= .56) return;
     const reveal = ease(.56, .749, t);
     const size = .03 + .97 * ease(.564, .809, t) + .055 * Math.sin(Math.PI * ease(.638, .93, t));
     ctx.save();
-    ctx.translate(0, -7 - 17 * reveal);
+    ctx.translate(0, hiltY(t));
     ctx.scale(size, size);
     glow(0, 0, 344, gold, .15 * reveal);
     aureole(380, (t - 1) * 2.7, .74 * reveal);
@@ -561,11 +617,91 @@
     ctx.restore();
   }
 
+  // Continue the revolving aureoles beyond the masked square of the print.
+  // This layer follows the hilt in screen coordinates, even during pullback.
+  function firmament(t, scene, points) {
+    if (!scene || t <= .535 || scene.p >= .68) {
+      if (field.width) field.width = 0;
+      return;
+    }
+    const { x, y, width, p } = scene;
+    const w = camera.axis * 2, h = camera.height;
+    const ratio = Math.min(devicePixelRatio, 1.5, Math.sqrt(2200000 / (w * h)));
+    const columns = Math.round(w * ratio), rows = Math.round(h * ratio);
+    if (field.width !== columns) field.width = columns;
+    if (field.height !== rows) field.height = rows;
+    sky.setTransform(1, 0, 0, 1, 0, 0);
+    sky.clearRect(0, 0, columns, rows);
+    sky.setTransform(ratio, 0, 0, ratio, x * ratio, y * ratio);
+
+    const r = Math.hypot(w, h) / 2;
+    const light = ease(.535, .64, t) * (1 - ease(.02, .68, p));
+    const spread = ease(.54, .83, t);
+    const turn = (Math.min(t, .9) - .54) * 1.7 + p * .87;
+    const flare = Math.sin(Math.PI * ease(.57, .92, t));
+    const radius = r * (.46 + .8 * spread - .52 * p);
+    glow(0, 0, r * 1.3, enamel, light * (.11 + .16 * flare), sky);
+    glow(0, 0, radius, gold, light * (.18 + .19 * flare), sky);
+    sky.save();
+    sky.rotate(-turn);
+    sky.globalAlpha = light * .52;
+    sky.drawImage(wheel, -radius, -radius, 2 * radius, 2 * radius);
+    sky.restore();
+
+    // Two tilted orbits open out along the long axis of the screen.
+    const major = radius * .85;
+    const minor = Math.min(w, h) * (.13 + .22 * spread);
+    for (const side of [-1, 1]) {
+      sky.save();
+      sky.rotate((h > w ? Math.PI / 2 : 0) + side * (.72 - .49 * spread + p * .44));
+      sky.strokeStyle = gold;
+      sky.lineWidth = .85;
+      sky.globalAlpha = light * .55;
+      sky.beginPath();
+      sky.ellipse(0, 0, major, minor, 0, 0, TAU);
+      sky.stroke();
+      for (let i = 0; i < 144; i++) {
+        const a = i * TAU / 144 + side * turn;
+        const u = Math.cos(a) * major, v = Math.sin(a) * minor;
+        if (i % 18 === 0) star(u, v, 14 + 9 * flare, light * .95, sky);
+        else stamp(i % 3 ? 5 : 6, i % 3 ? 0 : 3, u * 1.035, v * 1.035, 8, light * .77, sky);
+      }
+      sky.restore();
+    }
+
+    // Stagger the flight of the original engraved letters in depth.
+    // The second wave reaches the corners as the wings finish opening.
+    const flight = (Math.min(t, .9) - .54) * 2.45 + p * 1.14;
+    for (let i = 0; i < points.length; i++) {
+      const g = points[i];
+      const z = (g.radius + flight * (.8 + g.delay * 3)) % 1;
+      const d = z * z * r * 1.24;
+      const a = g.phase + turn * (.8 - z);
+      const u = d * Math.cos(a), v = d * Math.sin(a);
+      if (x + u < -40 || x + u > w + 40 || y + v < -40 || y + v > h + 40) continue;
+      const opacity = light * ease(width * .29, width * .58, d) * (1 - ease(.92, 1, z));
+      if (!opacity) continue;
+      if (i % 4 === 0) {
+        const tail = .96 - .19 * flare * z;
+        sky.globalAlpha = opacity * (.16 + .28 * flare);
+        sky.strokeStyle = i % 12 ? gold : gleam;
+        sky.lineWidth = z;
+        sky.beginPath();
+        sky.moveTo(u * tail, v * tail);
+        sky.lineTo(u, v);
+        sky.stroke();
+      }
+      if (i % 23 === 0) star(u, v, z * 17, opacity, sky);
+      else stamp(g.index, i % 5 ? g.tone : 3, u, v, 4 + z * z * 13, opacity * .83, sky);
+    }
+  }
+
   // On the way through the pupil the sword takes centre stage. Then a
   // single pullback carries its tip and the actual project heading together.
   // Read the untransformed sticky parent, so the button can leave its column
   // without changing the document flow or the position of the Projects link.
-  function frameProjects(t, y) {
+  function frameProjects(t, y, offset) {
+    let scene;
     const { turn, land, top, seal, stage, target } = camera;
     const p = Math.max(0, Math.min(1, (y - turn) / (land - turn)));
     const centre = ease(.48, .77, t);
@@ -593,6 +729,12 @@
       const scale = width / (box.width * magnification);
       art.style.setProperty('--camera', `translate(${dx}px, ${dy}px) scale(${scale})`);
 
+      scene = {
+        x: box.left + box.width / 2 + dx,
+        y: box.top + box.height / 2 + dy + (offset * box.width * scale + hiltY(t) * width) / 600,
+        width, p
+      };
+
       if (p > 0 && p < 1) {
         const shift = cy + width / 2 - (top - y);
         const textScale = 1 + (mobile.matches ? .11 : .38) * (1 - zoom);
@@ -606,6 +748,7 @@
     opening.style.setProperty('--title-light', title);
     opening.style.setProperty('--focus', title > 0 && title < 1 ? `blur(${(1 - title) * 4}px)` : 'none');
     opening.style.setProperty('--project-light', ease(.24, .73, p));
+    return scene;
   }
 
   function paint() {
@@ -615,24 +758,25 @@
     const position = Math.max(start, Math.min(camera.land, y));
     if (previous === position) return;
     const t = Math.min(1, (position - start) / (end - start));
-    frameProjects(t, y);
+    // On a tall phone, centre the eye between the navigation and the fold.
+    const offset = mobile.matches ? 77 * ease(.17, .313, t) * (1 - ease(.48, .77, t)) : 0;
+    const points = plates[document.documentElement.dataset.theme];
+    const scene = frameProjects(t, y, offset);
+    firmament(t, scene, points);
     const redraw = previous === null || previous < end || position < end;
     previous = position;
     // Once the wings open we move the finished print as one surface.
     if (!redraw) return;
     ctx.clearRect(-180, -180, 960, 960);
-    art.style.setProperty('--ink-opacity', 1 - ease(.057, .216, t));
+    art.style.setProperty('--ink-opacity', 1 - ease(.117, .136, t));
     art.style.setProperty('--turn', t * 90 + 'deg');
-    art.style.setProperty('--sky', .78 - .74 * ease(.08, .235, t));
+    art.style.setProperty('--sky', .78 - .74 * ease(.115, .196, t));
     if (!t) return;
-    const points = plates[document.documentElement.dataset.theme];
-    const scale = mix(1, magnification, ease(.15, .33, t));
+    const scale = mix(1, magnification, ease(.18, .334, t));
     ctx.save();
-    // On a tall phone, centre the eye between the navigation and the fold.
-    const offset = mobile.matches ? 77 * ease(.18, .34, t) * (1 - ease(.48, .77, t)) : 0;
     ctx.translate(300, 300 + offset);
     ctx.scale(scale, scale);
-    awakening(t, points);
+    awakening(t);
     vision(t);
     passage(t, points);
     seraph(t, points);
@@ -650,7 +794,7 @@
     const entry = inner.getBoundingClientRect().top + scrollY + copy.offsetTop + copy.offsetHeight;
     const width = art.offsetWidth;
     magnification = mobile.matches ? Math.min(1.17, innerWidth * .88 / width) : 1;
-    start = mobile.matches ? Math.max(0, entry - Math.min(innerHeight * .61, 510)) : 0;
+    start = mobile.matches ? Math.max(0, entry - Math.min(innerHeight * .61, 510, innerHeight - width - 32)) : 0;
     end = mobile.matches ? entry - pin + travel : travel;
     const top = hero.getBoundingClientRect().bottom + scrollY;
     const nav = parseFloat(getComputedStyle(hero).paddingTop);
@@ -658,7 +802,7 @@
     const turn = mix(start, end, .90);
     const target = nav + 20 + seal / 2;
     const stage = Math.min((innerHeight + nav) / 2, top - turn - width * .59);
-    camera = { axis: hero.clientWidth / 2, turn, land: top - target - seal / 2, top, seal, stage, target };
+    camera = { axis: hero.clientWidth / 2, height: innerHeight, turn, land: top - target - seal / 2, top, seal, stage, target };
     const size = Math.round(width * 1.6 * Math.min(devicePixelRatio, 2));
     if (canvas.width !== size) canvas.width = canvas.height = size;
     const scale = size / 960;
@@ -672,6 +816,7 @@
     hero.classList.toggle('has-scene', !motion.matches);
     if (motion.matches) {
       window.removeEventListener('scroll', schedule);
+      field.width = 0;
       copy.inert = engraving.inert = false;
       ctx.clearRect(-180, -180, 960, 960);
       return;
@@ -697,6 +842,9 @@
       gilding.setAttribute('aria-hidden', 'true');
       gilding.addEventListener('animationend', () => gilding.remove(), { once: true });
       image.after(gilding, canvas);
+      field.className = 'celestial-field';
+      field.setAttribute('aria-hidden', 'true');
+      hero.before(field);
       activate();
     } catch {
       // Keep the original print if the SVG is unavailable or malformed.
