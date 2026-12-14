@@ -6,6 +6,9 @@
   const inner = hero.querySelector('.hero-inner');
   const art = hero.querySelector('.hero-art');
   const image = art.querySelector('img');
+  const engraving = art.querySelector('.engraving');
+  const copy = hero.querySelector('.hero-copy');
+  const opening = document.querySelector('#projects .project-opening');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const mobile = matchMedia('(max-width: 760px)');
   const canvas = document.createElement('canvas');
@@ -20,7 +23,7 @@
     return t * t * (3 - 2 * t);
   }
   let ink, gold, ground, enamel, gleam, atlas, plates, iris, wheel, feather;
-  let previous, frame, start, end, magnification;
+  let previous, frame, start, end, magnification, camera;
   const marks = ' .:-=+*xX0H&#%@MW/|<>~^';
   const cell = 32;
 
@@ -558,12 +561,65 @@
     ctx.restore();
   }
 
+  // On the way through the pupil the sword takes centre stage. Then a
+  // single pullback carries its tip and the actual project heading together.
+  // Read the untransformed sticky parent, so the button can leave its column
+  // without changing the document flow or the position of the Projects link.
+  function frameProjects(t, y) {
+    const { turn, land, top, seal, stage, target } = camera;
+    const p = Math.max(0, Math.min(1, (y - turn) / (land - turn)));
+    const centre = ease(.48, .77, t);
+    const zoom = ease(0, 1, p);
+    const box = centre ? art.getBoundingClientRect() : null;
+    const intro = mobile.matches ? 1 : 1 - ease(.44, .605, t);
+    copy.style.setProperty('--intro', intro);
+    if (copy.inert !== (intro === 0)) copy.inert = intro === 0;
+    art.style.setProperty('--lens', 1 - ease(.45, .61, t));
+    if (engraving.inert !== (t >= .61)) {
+      engraving.inert = t >= .61;
+      engraving.setAttribute('aria-pressed', 'false');
+    }
+
+    if (!box) {
+      art.style.removeProperty('--camera');
+    } else {
+      const dx = (camera.axis - box.left - box.width / 2) * centre;
+      // Choose the exponent so the last pixel of the zoom travels at
+      // exactly one pixel per pixel of scroll, matching normal page flow.
+      const follow = (land - turn) / Math.max(1, stage - target);
+      const cy = mix(stage, target, Math.pow(p, follow)) - Math.max(0, y - land);
+      const dy = (cy - box.top - box.height / 2) * centre;
+      const width = mix(box.width * magnification, seal, zoom);
+      const scale = width / (box.width * magnification);
+      art.style.setProperty('--camera', `translate(${dx}px, ${dy}px) scale(${scale})`);
+
+      if (p > 0 && p < 1) {
+        const shift = cy + width / 2 - (top - y);
+        const textScale = 1 + (mobile.matches ? .11 : .38) * (1 - zoom);
+        opening.style.setProperty('--perspective', `translateY(${shift}px) scale(${textScale})`);
+      }
+    }
+    if (!p || p === 1) opening.style.removeProperty('--perspective');
+    const title = ease(.06, .55, p);
+    opening.style.setProperty('--orbit-light', .225 * ease(.01, .53, p));
+    opening.style.setProperty('--orbit-scale', 1.35 - .35 * zoom);
+    opening.style.setProperty('--title-light', title);
+    opening.style.setProperty('--focus', title > 0 && title < 1 ? `blur(${(1 - title) * 4}px)` : 'none');
+    opening.style.setProperty('--project-light', ease(.24, .73, p));
+  }
+
   function paint() {
     frame = 0;
     if (!plates || motion.matches) return;
-    const t = Math.max(0, Math.min(1, (window.scrollY - start) / (end - start)));
-    if (previous === t) return;
-    previous = t;
+    const y = window.scrollY;
+    const position = Math.max(start, Math.min(camera.land, y));
+    if (previous === position) return;
+    const t = Math.min(1, (position - start) / (end - start));
+    frameProjects(t, y);
+    const redraw = previous === null || previous < end || position < end;
+    previous = position;
+    // Once the wings open we move the finished print as one surface.
+    if (!redraw) return;
     ctx.clearRect(-180, -180, 960, 960);
     art.style.setProperty('--ink-opacity', 1 - ease(.057, .216, t));
     art.style.setProperty('--turn', t * 90 + 'deg');
@@ -573,7 +629,7 @@
     const scale = mix(1, magnification, ease(.15, .33, t));
     ctx.save();
     // On a tall phone, centre the eye between the navigation and the fold.
-    const offset = mobile.matches ? 77 * ease(.18, .34, t) * (1 - ease(.71, .97, t)) : 0;
+    const offset = mobile.matches ? 77 * ease(.18, .34, t) * (1 - ease(.48, .77, t)) : 0;
     ctx.translate(300, 300 + offset);
     ctx.scale(scale, scale);
     awakening(t, points);
@@ -591,12 +647,18 @@
     if (!plates || motion.matches) return;
     const travel = parseFloat(getComputedStyle(inner, '::after').height);
     const pin = parseFloat(getComputedStyle(art).top);
-    const intro = hero.querySelector('.hero-copy').getBoundingClientRect();
-    const entry = intro.bottom + scrollY;
+    const entry = inner.getBoundingClientRect().top + scrollY + copy.offsetTop + copy.offsetHeight;
     const width = art.offsetWidth;
     magnification = mobile.matches ? Math.min(1.17, innerWidth * .88 / width) : 1;
     start = mobile.matches ? Math.max(0, entry - Math.min(innerHeight * .61, 510)) : 0;
     end = mobile.matches ? entry - pin + travel : travel;
+    const top = hero.getBoundingClientRect().bottom + scrollY;
+    const nav = parseFloat(getComputedStyle(hero).paddingTop);
+    const seal = Math.min(172, Math.max(96, innerHeight * .17));
+    const turn = mix(start, end, .90);
+    const target = nav + 20 + seal / 2;
+    const stage = Math.min((innerHeight + nav) / 2, top - turn - width * .59);
+    camera = { axis: hero.clientWidth / 2, turn, land: top - target - seal / 2, top, seal, stage, target };
     const size = Math.round(width * 1.6 * Math.min(devicePixelRatio, 2));
     if (canvas.width !== size) canvas.width = canvas.height = size;
     const scale = size / 960;
@@ -610,6 +672,7 @@
     hero.classList.toggle('has-scene', !motion.matches);
     if (motion.matches) {
       window.removeEventListener('scroll', schedule);
+      copy.inert = engraving.inert = false;
       ctx.clearRect(-180, -180, 960, 960);
       return;
     }

@@ -456,7 +456,47 @@ main { position: relative; z-index: 1; }
 /* Reserve a short stretch of ordinary scroll inside the hero. The
    navigation and project anchors remain outside the sticky artwork. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  .hero.has-scene { overflow: clip; }
+  .hero.has-scene {
+    overflow: clip visible;
+    background: radial-gradient(ellipse 42% 34% at 73% 34%, rgba(var(--gold), .065), transparent);
+  }
+  .has-scene .ornament { display: none; }
+  .has-scene .hero-copy {
+    opacity: var(--intro, 1);
+    transform: scale(calc(.9 + .1 * var(--intro, 1)));
+  }
+  .has-scene .engraving { transform: var(--camera); }
+  .has-scene .lens-icon { opacity: var(--lens, 1); }
+  .has-scene .engraving[inert] { cursor: auto; }
+  /* The blade and the real project copy meet at the same point. */
+  .hero.has-scene + main #projects {
+    padding-top: clamp(14px, 2.2svh, 24px);
+    overflow-x: clip;
+  }
+  .hero.has-scene + main .project-opening {
+    transform-origin: 50% 0;
+    transform: var(--perspective);
+  }
+  .hero.has-scene + main .project-opening::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: clamp(530px, 85vw, 1280px);
+    aspect-ratio: 1;
+    left: 50%;
+    top: 0;
+    transform: translate(-50%, -52%) scale(var(--orbit-scale, 1));
+    background: url("../Images/firmament.svg") center/contain no-repeat,
+      radial-gradient(closest-side, rgba(var(--gold), .29), transparent);
+    opacity: var(--orbit-light, 0);
+    mask-image: linear-gradient(black 55%, transparent 85%);
+    pointer-events: none;
+  }
+  .hero.has-scene + main .project-opening .section-head {
+    opacity: var(--title-light, 1);
+    filter: var(--focus, none);
+  }
+  .hero.has-scene + main .project-feature { opacity: var(--project-light, 1); }
   .has-scene .hero-inner::after {
     content: "";
     grid-column: 1 / -1;
@@ -493,6 +533,7 @@ main { position: relative; z-index: 1; }
   }
   .has-scene .engraving[aria-pressed="false"] img { opacity: var(--ink-opacity, 1); }
   @media (max-width: 760px) {
+    .hero.has-scene { background: radial-gradient(ellipse 65% 28% at 50% 57%, rgba(var(--gold), .07), transparent); }
     .has-scene .hero-copy { position: relative; top: auto; }
     .has-scene .hero-inner { padding-bottom: 54px; }
     .has-scene .lens-icon { right: max(-8%, -18px); }
@@ -674,7 +715,7 @@ main { position: relative; z-index: 1; }
 }
 
 /* ---------- Card surface + spotlight ---------- */
-.tile, .tl-card, .project-feature, .project-card, .edu-card, .skill-card, .contact-link {
+.tile, .tl-card, .project-card, .edu-card, .skill-card, .contact-link {
   position: relative;
   isolation: isolate;
   border-radius: var(--radius);
@@ -1059,15 +1100,19 @@ main { position: relative; z-index: 1; }
 /* ==========================================================================
    03 — Projects
    ========================================================================== */
-.project-feature {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  overflow: hidden;
-  background:
-    radial-gradient(700px 380px at 100% 0%, rgba(var(--gold), 0.2), transparent 70%),
-    linear-gradient(180deg, rgba(var(--ink), 0.05), rgba(var(--ink), 0.012));
+/* The first project reads as a single page beneath the sword. */
+.project-opening { position: relative; isolation: isolate; text-align: center; margin-bottom: clamp(3rem, 6vw, 5rem); }
+.project-opening .section-head { margin: 0 auto clamp(1.7rem, 4vw, 3.5rem); }
+.project-opening .section-title { font-size: clamp(2rem, min(10vw, 8svh), 4.65rem); }
+.pf-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(.9rem, 1.6vw, 1.25rem);
 }
-.pf-body { padding: clamp(1.5rem, 3.2vw, 2.8rem); display: flex; flex-direction: column; gap: 1.2rem; }
+.pf-body :is(.tag-row, .btn-row) { justify-content: center; }
+.pf-body .tag-row li { background: none; border: 0; padding: 0; }
+.pf-body .tag-row li + li::before { content: "·"; padding-right: .4rem; }
 .pf-kicker {
   display: inline-flex;
   align-items: center;
@@ -1080,102 +1125,60 @@ main { position: relative; z-index: 1; }
 }
 .pf-kicker .ico { width: 16px; height: 16px; }
 .pf-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.8vw, 2.3rem);
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
+  max-width: 35ch;
+  font-size: clamp(1.4rem, 2.6vw, 2.2rem);
+  font-weight: 550;
+  line-height: 1.2;
+  letter-spacing: -.03em;
+  text-wrap: balance;
 }
-.pf-desc { color: var(--text-2); font-size: 0.97rem; line-height: 1.7; }
+.pf-desc {
+  max-width: 68ch;
+  color: var(--text-2);
+  font-size: .97rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
 .pf-desc strong { color: var(--accent-3); }
-.pf-body .btn-row { margin-top: 0.4rem; }
-
-.pf-visual {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 1.6rem;
-  padding: clamp(1.5rem, 3vw, 2.4rem);
-  border-left: 1px solid var(--border);
-  background:
-    linear-gradient(rgba(var(--ink), 0.035) 1px, transparent 1px) 0 0 / 28px 28px,
-    linear-gradient(90deg, rgba(var(--ink), 0.035) 1px, transparent 1px) 0 0 / 28px 28px,
-    var(--inset);
-}
+.pf-body .btn-row { margin-top: .4rem; }
+.pf-visual { margin: clamp(2rem, 5vw, 4rem) auto 0; max-width: 980px; }
 .pf-stats {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  border-radius: var(--radius);
-  overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--border);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.75rem 1rem;
 }
 .pf-stats > div {
   display: flex;
   flex-direction: column-reverse;
   justify-content: flex-end;
-  gap: 0.35rem;
-  padding: 1rem 1.1rem;
-  background: var(--panel-2);
+  gap: .45rem;
 }
 .pf-stats dt { font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
 .pf-stats .stat-num { font-size: clamp(1.6rem, 2.4vw, 2.1rem); }
 
 .pipeline-title {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
+  margin: clamp(2.4rem, 5vw, 4rem) 0 1.5rem;
+  font: .72rem/1.6 var(--font-mono);
+  letter-spacing: .14em;
   text-transform: uppercase;
   color: var(--muted);
-  margin-bottom: 1rem;
 }
-.pipeline-steps { position: relative; display: grid; gap: 0.7rem; }
-.pipeline-steps::before {
-  content: "";
-  position: absolute;
-  left: 17px; top: 18px; bottom: 18px;
-  width: 1px;
-  background: linear-gradient(180deg, rgba(var(--gold), 0.6), rgba(var(--gold), 0.1));
-}
-.pipeline-steps::after {
-  content: "";
-  position: absolute;
-  left: 15px; top: 14px;
-  width: 5px; height: 5px;
-  border-radius: 50%;
-  background: var(--accent-2);
-  box-shadow: 0 0 10px 3px rgba(var(--gold), 0.9);
-  opacity: 0;
-}
-.is-in .pipeline-steps::after { animation: packet 4.5s ease-in-out 0.6s infinite; }
-@keyframes packet {
-  0% { top: 14px; opacity: 0; }
-  8% { opacity: 1; }
-  88% { opacity: 1; }
-  100% { top: calc(100% - 18px); opacity: 0; }
-}
-.pipeline-steps li {
-  position: relative;
+.pipeline-steps {
   display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  font-size: 0.92rem;
-  color: var(--text);
+  justify-content: space-between;
+  gap: 1rem;
 }
+.pipeline-steps li { flex: 1; font-size: .92rem; text-wrap: balance; }
 .step-n {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 35px; height: 35px;
-  flex: none;
-  border-radius: 10px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--accent-3);
-  background: var(--panel);
-  border: 1px solid rgba(var(--gold), 0.35);
+  display: block;
+  margin-bottom: .45rem;
+  font: .8rem/1.4 var(--font-mono);
+  color: var(--accent-2);
+}
+@media (max-width: 760px) {
+  .pf-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pipeline-steps { flex-direction: column; width: fit-content; margin: auto; text-align: left; }
+  .step-n { display: inline-block; margin: 0 .85rem 0 0; }
 }
 
 .project-grid {
@@ -1276,10 +1279,6 @@ main { position: relative; z-index: 1; }
   margin-top: 1.75rem;
 }
 
-@media (max-width: 980px) {
-  .project-feature { grid-template-columns: 1fr; }
-  .pf-visual { border-left: 0; border-top: 1px solid var(--border); }
-}
 @media (max-width: 760px) {
   .project-grid { grid-template-columns: 1fr; }
 }
@@ -1695,7 +1694,7 @@ html.cmd-lock { overflow: hidden; }
   }
 }
 
-[data-theme="light"] :is(.tile, .tl-card, .project-feature, .project-card, .edu-card, .skill-card, .contact-link) {
+[data-theme="light"] :is(.tile, .tl-card, .project-card, .edu-card, .skill-card, .contact-link) {
   background-color: var(--panel);
 }
 @media print {
