@@ -453,7 +453,27 @@ main { position: relative; z-index: 1; }
   cursor: zoom-in;
 }
 .engraving img { width: 100%; height: auto; }
+/* The print and its magnifier share a coordinate system. The canvas only
+   carries the glyphs in flight and never intercepts the zoom control. */
+.engraving canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-art::before { transform: rotate(var(--turn, 0deg)); }
+  .hero-art.scattering .engraving[aria-pressed="false"] img {
+    /* The 1:2 slope also determines each character's release time. */
+    --sweep: linear-gradient(206.565deg, rgba(0,0,0,.14) calc(var(--edge) - 12%), black calc(var(--edge) + 12%));
+    -webkit-mask-image: var(--sweep);
+    mask-image: var(--sweep);
+  }
+}
+.engraving[aria-pressed="true"] canvas { visibility: hidden; }
 .lens-icon {
+  z-index: 1;
   position: absolute;
   right: 0;
   bottom: 0;

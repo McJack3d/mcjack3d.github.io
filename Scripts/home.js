@@ -4,7 +4,8 @@
   'use strict';
 
   var root = document.documentElement;
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reduceMotion = motion.matches;
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   function qs(sel, ctx) { return (ctx || document).querySelector(sel); }
@@ -30,10 +31,12 @@
   var timeline = qs('#timeline');
   var tlItems = timeline ? qsa('.tl-item', timeline) : [];
   var ticking = false;
+  var paintEngraving = initEngraving(qs('.hero-art'));
 
   function onScroll() {
     var y = window.pageYOffset || root.scrollTop;
     var max = root.scrollHeight - window.innerHeight;
+    paintEngraving();
     if (nav) nav.classList.toggle('is-scrolled', y > 24);
     if (progressBar) progressBar.style.setProperty('--p', max > 0 ? clamp(y / max, 0, 1) : 0);
 
@@ -185,6 +188,126 @@
       });
       el.addEventListener('pointerleave', function () { el.style.transform = ''; });
     });
+  }
+
+  // Follow the scroll position, including reverse scroll and anchor jumps.
+  // The original engraving remains usable without canvas or a readable SVG.
+  function initEngraving(art) {
+    var image = qs('img', art);
+    var canvas = document.createElement('canvas');
+    var ctx = canvas.getContext('2d');
+    var plates, lastProgress, lastTheme;
+    var loading = false;
+    var stacked = window.matchMedia('(max-width: 760px)');
+    if (!ctx || location.protocol === 'file:') return function () {};
+
+    // Read the fixed-width rows once. Each print has its own shading and
+    // a separate half-scale grid for the face. Keep only a few loose glyphs.
+    function sample(plate, width, height) {
+      var glyphs = [];
+      var seed = 41;
+      function random() {
+        seed = seed * 16807 % 2147483647;
+        return seed / 2147483647;
+      }
+      qsa('g[transform]', plate).forEach(function (grid) {
+        var matrix = grid.transform.baseVal.consolidate().matrix;
+        qsa('text', grid).forEach(function (line) {
+          var row = line.textContent;
+          var step = Number(line.getAttribute('textLength')) / row.length;
+          var y = (matrix.f + Number(line.getAttribute('y')) * matrix.d) / height;
+          for (var i = 0; i < row.length; i++) {
+            if (row[i] === ' ' || random() > .1 * matrix.a) continue;
+            var x = (matrix.e + (i + .5) * step * matrix.a) / width;
+            // Match the diagonal sweep of the CSS mask, with a broken edge.
+            glyphs.push({
+              char: row[i], x: x, y: y,
+              start: (1 - x + 2 * y) / 3 - random() * .13,
+              dx: (random() - .28) * .32, dy: (random() - .25) * .26,
+              size: 8 + Math.floor(random() * 4)
+            });
+          }
+        });
+      });
+      // Draw equal sizes together to avoid changing fonts for every glyph.
+      return glyphs.sort(function (a, b) { return a.size - b.size; });
+    }
+
+    function prepare() {
+      if (motion.matches || plates || loading) return;
+      loading = true;
+      fetch(image.currentSrc || image.src, { cache: 'force-cache' })
+        .then(function (response) {
+          if (!response.ok) throw new Error('Artwork unavailable');
+          return response.text();
+        })
+        .then(function (source) {
+          var svg = new DOMParser().parseFromString(source, 'image/svg+xml').documentElement;
+          var box = svg.viewBox.baseVal;
+          var dark = sample(qs('.night', svg), box.width, box.height);
+          var light = sample(qs('.paper', svg), box.width, box.height);
+          if (!dark.length || !light.length) return;
+          plates = { dark: dark, light: light };
+          canvas.setAttribute('aria-hidden', 'true');
+          image.after(canvas);
+          paint();
+        })
+        .catch(function () { /* Keep the static print if the SVG cannot be sampled. */ })
+        .finally(function () { loading = false; });
+    }
+
+    function paint() {
+      if (!plates) return;
+      var rect = art.getBoundingClientRect();
+      var theme = root.dataset.theme;
+      // On phones the artwork starts below the introduction. Let it enter
+      // the viewport before the first feathers break into type.
+      var start = Math.min(rect.top + window.scrollY, window.innerHeight * .38);
+      var progress = motion.matches ? 0 : clamp((start - rect.top) / (start + rect.height - nav.offsetHeight), 0, 1);
+      var size = Math.round(rect.width * Math.min(window.devicePixelRatio || 1, 2));
+      if (progress === lastProgress && theme === lastTheme && canvas.width === size) return;
+      lastProgress = progress;
+      if (canvas.width !== size || theme !== lastTheme) {
+        if (canvas.width !== size) canvas.width = canvas.height = size;
+        ctx.fillStyle = getComputedStyle(art).getPropertyValue('--accent-2');
+        ctx.textAlign = 'center';
+        lastTheme = theme;
+      }
+      ctx.clearRect(0, 0, size, size);
+      art.style.setProperty('--turn', progress * 35 + 'deg');
+      if (!progress || progress === 1) {
+        art.style.removeProperty('--edge');
+        art.classList.remove('scattering');
+        return;
+      }
+
+      // In the side-by-side layout the wing exits sooner, so release earlier.
+      var edge = progress * 1.33 - .12;
+      if (!stacked.matches) edge += .2 * Math.sin(progress * Math.PI);
+      art.classList.add('scattering');
+      art.style.setProperty('--edge', edge * 100 + '%');
+      var fontSize;
+      plates[theme].forEach(function (glyph) {
+        var t = (edge - glyph.start) / .32;
+        if (t <= 0 || t >= 1) return;
+        var lift = Math.sin(t * Math.PI);
+        var x = glyph.x + glyph.dx * t + .025 * lift;
+        var y = glyph.y + glyph.dy * t - .035 * lift;
+        ctx.globalAlpha = lift;
+        if (fontSize !== glyph.size) {
+          fontSize = glyph.size;
+          ctx.font = Math.round(fontSize * size / 540) + 'px monospace';
+        }
+        ctx.fillText(glyph.char, x * size, y * size);
+      });
+    }
+
+    motion.addEventListener('change', function () { prepare(); paint(); });
+    new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    if ('ResizeObserver' in window) new ResizeObserver(paint).observe(qs('.hero-inner'));
+    if (image.complete) prepare();
+    else image.addEventListener('load', prepare, { once: true });
+    return paint;
   }
 
   // Magnify the tapped point. The icon and keyboard default to the face.
