@@ -7,13 +7,12 @@
     <meta name="description" content="Alexandre Bredillot’s portfolio. Explore Find Your Customer at L’Oréal, the n3gh supplement comparison tool and research on financial news and stock forecasts.">
     <meta name="keywords" content="Alexandre Bredillot, Data and AI specialist, Data Science, Data Governance, L'Oréal, EDHEC, FinBERT">
     <meta name="author" content="Alexandre BREDILLOT">
-    <meta name="theme-color" content="#05060c" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#f7f7fb" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0e0e10">
     <meta name="color-scheme" content="dark light">
     <link rel="canonical" href="https://mcjack3d.github.io/">
 
-    <link rel="icon" href="Images/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="logo-website-file-globe-icon-svg-wikimedia-commons-21.png" type="image/png" sizes="any">
+    <link rel="icon" href="Images/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="Images/apple-touch-icon.png">
 
     <!-- Open Graph / Facebook / LinkedIn -->
@@ -32,12 +31,35 @@
     <meta name="twitter:description" content="Explore my customer data work at L’Oréal, the n3gh comparison tool and my research on financial news.">
     <meta name="twitter:image" content="https://mcjack3d.github.io/Images/og-image.png">
 
-    <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+      // Resolve the palette before first paint, even if storage is disabled.
+      (() => {
+        const root = document.documentElement;
+        root.className = 'js';
+        const system = matchMedia('(prefers-color-scheme: light)');
+        let palette;
+        try { palette = localStorage.getItem('portfolio-theme'); } catch {}
+        function applyTheme() {
+          const light = palette ? palette === 'light' : system.matches;
+          root.dataset.theme = light ? 'light' : 'dark';
+          document.querySelector('meta[name="theme-color"]').content = light ? '#faf7f0' : '#0e0e10';
+          const toggle = document.querySelector('.theme-toggle');
+          if (toggle) toggle.setAttribute('aria-pressed', String(!light));
+        }
+        applyTheme();
+        system.addEventListener('change', applyTheme);
+        document.addEventListener('DOMContentLoaded', () => {
+          applyTheme();
+          document.querySelector('.theme-toggle').addEventListener('click', () => {
+            palette = root.dataset.theme === 'light' ? 'dark' : 'light';
+            try { localStorage.setItem('portfolio-theme', palette); } catch {}
+            applyTheme();
+          });
+        });
+      })();
+    </script>
+    <link rel="preload" href="Fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="Fonts/cormorant-garamond-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link href="Style%20Sheets/home.css" rel="stylesheet">
 
     <!-- Structured data -->
@@ -106,13 +128,16 @@
     </svg>
 
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
-    <div class="cursor-glow" aria-hidden="true"></div>
 
     <!-- NAV -->
     <header class="site-nav" id="site-nav">
       <div class="nav-inner">
         <a class="brand" href="#home" aria-label="Alexandre BREDILLOT">
-          <span class="brand-name">Alexandre <b>BREDILLOT</b></span>
+          <svg viewBox="0 0 70 50" width="62" height="46" aria-hidden="true">
+            <path fill="currentColor" d="M1 42v-1c4 0 5-2 7-7L21 5h1l14 32c1 3 2 4 6 4v1H26v-1c5 0 5-1 4-4L19.6 12 10 35q-2.5 6 5 6v1Zm10-13 1-2h17v2Z"/>
+            <path fill="currentColor" fill-rule="evenodd" d="M32 10V9h14c14 0 16 13 5 16 14 2 13 17-3 17H37v-1h2V14c0-3-1-4-7-4Zm12 1v13c13 1 13-15 0-13Zm0 15v11c0 3 1 4 4 4 10 0 11-16-4-15Z"/>
+            <path class="star" d="M61 0q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Z"/>
+          </svg>
         </a>
         <nav class="nav-links" id="nav-links" aria-label="Main navigation" data-i18n-aria="nav.main_label">
           <a href="#projects" data-i18n="nav.projects">Projects</a>
@@ -126,8 +151,15 @@
         <div class="nav-actions">
           <div class="lang-toggle" role="group" aria-label="Language / Langue">
             <button class="lang-opt active" type="button" data-lang="en" onclick="setLang('en')" aria-pressed="true">EN</button>
+            <span aria-hidden="true">/</span>
             <button class="lang-opt" type="button" data-lang="fr" onclick="setLang('fr')" aria-pressed="false">FR</button>
           </div>
+          <button class="theme-toggle" type="button" aria-label="Dark mode" data-i18n-aria="nav.dark">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.2 2.2m11.2 11.2 2.2 2.2M4.2 19.8l2.2-2.2M17.6 6.4l2.2-2.2"/></g>
+              <path class="moon" d="M20.7 14.8A9.2 9.2 0 0 1 9.2 3.3a9.1 9.1 0 1 0 11.5 11.5Z"/>
+            </svg>
+          </button>
           <button class="cmd-trigger" type="button" data-cmd-open aria-label="Open command menu" data-i18n-aria="nav.cmd">
             <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
             <kbd class="cmd-key" data-cmd-key>⌘K</kbd>
@@ -141,57 +173,51 @@
 
     <!-- HERO -->
     <section id="home" class="hero">
-      <canvas class="hero-field" id="hero-field" aria-hidden="true"></canvas>
       <div class="hero-inner container">
         <div class="hero-copy">
           <a class="hero-status" href="#experience">
-            <span class="pulse" aria-hidden="true"></span>
+            <svg width="20" height="22" viewBox="0 0 20 22" fill="currentColor" aria-hidden="true">
+              <path d="M10 0l1.2 8.5L17 4l-4.6 5.8L20 11l-7.6 1.2L17 18l-5.8-4.5L10 22l-1.2-8.5L3 18l4.6-5.8L0 11l7.6-1.2L3 4l5.8 4.5Z"/>
+            </svg>
             <span data-i18n="hero.now">Data Analytics Engineer · L’Oréal Beauty Tech</span>
-            <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
-
-          <h1 class="hero-name">
-            <span class="sr-only">Alexandre BREDILLOT</span>
-            <span class="line" aria-hidden="true"><span>Alexandre</span></span>
-            <span class="line" aria-hidden="true"><span class="grad">BREDILLOT</span></span>
-          </h1>
-
+          <h1 class="hero-name">Alexandre <em>Bredillot</em></h1>
           <p class="hero-lead" data-i18n="hero.lead">Data products &amp; applied AI</p>
 
-          <p class="hero-desc" data-i18n="hero.desc">I built Find Your Customer to bring customer records together for teams at L’Oréal. My own projects range from comparing supplement prices to studying how financial news affects forecasts.</p>
+          <p class="hero-desc" data-i18n="hero.desc">I built Find Your Customer to bring together customer data at L’Oréal. I also compare supplement prices and study how news affects stock forecasts.</p>
 
           <div class="hero-cta">
-            <a class="btn btn-primary magnetic" href="#projects">
+            <a class="btn btn-primary" href="#projects">
               <span data-i18n="hero.btn_projects">View my projects</span>
               <svg class="ico ico-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
             </a>
-            <a class="btn btn-ghost magnetic" href="Images/CV_Alexandre_Bredillot.pdf" target="_blank" rel="noopener">
+            <a class="btn btn-ghost" href="Images/CV_Alexandre_Bredillot.pdf" target="_blank" rel="noopener">
               <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
               <span data-i18n="contact.cv">Download CV</span>
             </a>
-            <ul class="hero-social">
-              <li><a href="https://www.linkedin.com/in/alexandre-bredillot" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
-              <li><a href="https://github.com/McJack3d" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg></a></li>
-              <li><a href="mailto:alexandrebredillot@gmail.com" aria-label="Email"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
-            </ul>
           </div>
+          <ul class="hero-social">
+            <li><a href="https://www.linkedin.com/in/alexandre-bredillot" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+            <li><a href="https://github.com/McJack3d" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+            <li><a href="mailto:alexandrebredillot@gmail.com" aria-label="Email"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
+          </ul>
         </div>
 
-        <a class="demo-cover" href="https://n3gh.com/compare/en/" data-i18n-href="projects.n3gh.url" target="_blank" rel="noopener">
-          <div class="demo-stage" aria-hidden="true">
-            <div class="demo-window">
-              <div class="demo-windowbar"><span>n3gh.com</span></div>
-              <img src="Images/n3gh-preview-en.webp" data-i18n-src="hero.demo_img" alt="" width="1040" height="740">
-            </div>
-          </div>
-          <div class="demo-caption">
-            <div>
-              <span class="demo-name">n3gh<span>.</span></span>
-              <p data-i18n="hero.demo_title">Compare supplements by active ingredient</p>
-            </div>
-            <span class="demo-link"><span data-i18n="hero.demo_link">Try n3gh</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
-          </div>
-        </a>
+        <div class="hero-art">
+          <button class="engraving" type="button" aria-label="Magnify the ASCII archangel" data-i18n-aria="hero.magnify" aria-pressed="false">
+            <img src="Images/archangel.svg" width="1940" height="1937" alt="" fetchpriority="high">
+            <svg class="lens-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6"/><path class="plus" d="M10 7v6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="ornament" aria-hidden="true">
+        <svg viewBox="0 0 120 52" width="120" height="52" fill="currentColor">
+          <path id="wing" d="M55 20Q43 10 32 12T7 5q7 12 23 11t25 5ZM51 22Q39 16 28 18q-6 0-10-2 6 6 16 5t17 1ZM51 24Q39 22 29 24q6 3 13 1l9-1ZM53 26l-14 3q8 2 14-3Z"/>
+          <use href="#wing" transform="translate(120 0) scale(-1 1)"/>
+          <path d="M60 0l3 5-2 3v9l9 3 3-2-2 5-9-2v18l-2 12-2-12V21l-9 2-2-5 3 2 9-3V8l-2-3Z"/>
+        </svg>
       </div>
     </section>
 
@@ -249,11 +275,9 @@
           <div class="project-grid">
             <div data-reveal>
               <article class="project-card spot tilt">
-                <div class="pc-art pc-art-health" aria-hidden="true">
-                  <div class="bars">
-                    <span style="--w:.92"></span><span style="--w:.64"></span><span style="--w:.78"></span><span style="--w:.41"></span><span style="--w:.7"></span>
-                  </div>
-                </div>
+                <a class="pc-art pc-art-health" href="https://n3gh.com/compare/en/" data-i18n-href="projects.n3gh.url" data-i18n-aria="projects.n3gh.btn_view" aria-label="Try the comparator" target="_blank" rel="noopener">
+                  <img src="Images/n3gh-preview-en.webp" data-i18n-src="projects.n3gh.img" alt="" loading="lazy" width="1040" height="740">
+                </a>
                 <div class="pc-body">
                   <h3 class="pc-title" data-i18n="projects.n3gh.title">n3gh · Supplement comparison</h3>
                   <p class="pc-desc" data-i18n="projects.n3gh.desc">Supplement labels use different doses and pack sizes. I built a bilingual comparison tool that shows the price per unit of active ingredient alongside the scoring method. Shoppers can check the catalogue offline in store.</p>
@@ -361,7 +385,7 @@
           </div>
 
           <div class="project-more" data-reveal>
-            <a href="https://github.com/McJack3d?tab=repositories" class="btn btn-ghost magnetic" target="_blank" rel="noopener">
+            <a href="https://github.com/McJack3d?tab=repositories" class="btn btn-ghost" target="_blank" rel="noopener">
               <svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>
               <span data-i18n="projects.github">Browse all repositories</span>
             </a>
@@ -429,13 +453,13 @@
               <svg class="orb" viewBox="0 0 200 200" aria-hidden="true">
                 <defs>
                   <radialGradient id="orb-fill" cx="35%" cy="30%" r="75%">
-                    <stop offset="0" stop-color="#8c85ff" stop-opacity=".55"/>
-                    <stop offset=".6" stop-color="#2a1fff" stop-opacity=".18"/>
-                    <stop offset="1" stop-color="#2a1fff" stop-opacity="0"/>
+                    <stop offset="0" stop-color="var(--accent-2)" stop-opacity=".55"/>
+                    <stop offset=".6" stop-color="var(--accent)" stop-opacity=".18"/>
+                    <stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
                   </radialGradient>
                 </defs>
                 <circle cx="100" cy="100" r="86" fill="url(#orb-fill)"/>
-                <g fill="none" stroke="rgba(190,186,255,.35)" stroke-width="1">
+                <g fill="none" stroke="rgba(var(--gold),.55)" stroke-width="1">
                   <circle cx="100" cy="100" r="86"/>
                   <ellipse class="orb-m orb-m1" cx="100" cy="100" rx="86" ry="86"/>
                   <ellipse class="orb-m orb-m2" cx="100" cy="100" rx="86" ry="86"/>
@@ -445,7 +469,7 @@
                   <ellipse cx="100" cy="62" rx="72" ry="16" opacity=".6"/>
                   <ellipse cx="100" cy="138" rx="72" ry="16" opacity=".6"/>
                 </g>
-                <g class="orb-pins" fill="#c9c5ff">
+                <g class="orb-pins" fill="var(--accent-2)">
                   <circle cx="92" cy="70" r="3"/><circle cx="148" cy="96" r="3"/><circle cx="84" cy="122" r="3"/><circle cx="118" cy="58" r="2.4"/>
                 </g>
               </svg>
@@ -802,7 +826,6 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="Scripts/i18n.js"></script>
-    <script src="Scripts/hero-field.js" defer></script>
     <script src="Scripts/home.js" defer></script>
   </body>
 </html>
